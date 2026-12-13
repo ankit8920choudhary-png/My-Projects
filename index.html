@@ -1,0 +1,4044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyForge — Topic Study Guide, Timetable &amp; Cozy Pomodoro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    .font-editorial {
+      font-family: "Instrument Serif", Georgia, serif;
+    }
+    .font-topic-display {
+      font-family: "Instrument Serif", Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+    .quote-fancy-card {
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.22), transparent 55%),
+        linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%);
+      border: 1.5px solid #fcd34d;
+      box-shadow: 0 14px 32px -12px rgba(217, 119, 6, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .quote-fancy-card:hover {
+      transform: scale(1.015) translateY(-2px);
+      box-shadow: 0 18px 38px -12px rgba(217, 119, 6, 0.28);
+    }
+    .quote-fancy-text {
+      font-family: "Instrument Serif", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+    /* Subtopics Box Completion Celebration */
+    @keyframes celebrationPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -44%) scale(0.84);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+    @keyframes boxCelebratePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35), 0 18px 42px -10px rgba(16, 185, 129, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45), 0 22px 48px -10px rgba(245, 158, 11, 0.4);
+      }
+    }
+    .subtopics-box-complete {
+      border-color: #10b981 !important;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 42%) !important;
+      animation: boxCelebratePulse 2.4s ease-in-out infinite;
+    }
+    .celebration-popup-card {
+      animation: celebrationPop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes quoteSwap {
+      0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .quote-animate {
+      animation: quoteSwap 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* StudyForge Brand Shine on Cursor Hover */
+    .brand-shine-group {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.2rem 0.55rem 0.2rem 0.2rem;
+      border-radius: 0.85rem;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.28s ease,
+                  box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+    .brand-shine-badge {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.32s ease,
+                  filter 0.32s ease;
+    }
+    .brand-shine-badge::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -130%;
+      width: 65%;
+      height: 180%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 35%,
+        rgba(255, 255, 255, 0.85) 50%,
+        rgba(255, 255, 255, 0.15) 65%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .brand-shine-title {
+      background: linear-gradient(120deg, #ffffff 0%, #fef3c7 45%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: transform 0.28s ease, text-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .brand-shine-group:hover {
+      background-color: rgba(251, 191, 36, 0.08);
+      box-shadow: 0 0 24px rgba(245, 185, 66, 0.16);
+      transform: translateY(-1px);
+    }
+    .brand-shine-group:hover .brand-shine-badge {
+      transform: scale(1.1) rotate(-4deg);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.65), 0 0 36px rgba(245, 158, 11, 0.35);
+      filter: brightness(1.08);
+    }
+    .brand-shine-group:hover .brand-shine-badge::after {
+      left: 160%;
+    }
+    .brand-shine-group:hover .brand-shine-title {
+      color: transparent;
+      background-image: linear-gradient(
+        105deg,
+        #ffffff 0%,
+        #fde68a 38%,
+        #ffffff 50%,
+        #fbbf24 62%,
+        #fef3c7 100%
+      );
+      background-position: right center;
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.45));
+    }
+    /* Timetable Typography & Styled Planner Grid */
+    .timetable-zone {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 18%, rgba(13, 148, 136, 0.07), transparent 38%),
+        #faf8f5;
+    }
+    .timetable-heading-serif {
+      font-family: "Fraunces", "Instrument Serif", Georgia, serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      letter-spacing: -0.025em;
+    }
+    .timetable-sheet {
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf9 100%);
+      border: 1px solid #e6e0d6;
+      box-shadow: 0 18px 40px -22px rgba(28, 25, 23, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .timetable-grid-table th {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      background: linear-gradient(180deg, #f3eee4 0%, #e9e2d4 100%);
+      letter-spacing: 0.05em;
+      color: #292524;
+    }
+    .timetable-slot-card {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      border-left-width: 3px;
+      border-left-color: #d97706;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+    .timetable-slot-card:hover {
+      transform: scale(1.03) translateY(-1px);
+      border-color: #d97706;
+      border-left-color: #0f766e;
+      background-color: #fffbeb;
+      box-shadow: 0 10px 22px -6px rgba(217, 119, 6, 0.2);
+      z-index: 10;
+      position: relative;
+    }
+    @keyframes topicRevealPop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+        filter: blur(4px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    .topic-title-animate {
+      animation: topicRevealPop 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .topic-underline-bar {
+      height: 3px;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f766e, #f59e0b);
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .topic-underline-bar.active {
+      width: 100%;
+    }
+    /* Subtopic Hover Enlarge, Highlight & Star Reveal */
+    .subtopic-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  border-color 0.24s ease,
+                  background-color 0.24s ease;
+      transform-origin: center left;
+    }
+    .subtopic-card:hover {
+      transform: scale(1.028) translateX(4px);
+      border-color: #0d9488;
+      background-color: #ffffff;
+      box-shadow: 0 12px 28px -6px rgba(13, 148, 136, 0.16), 0 4px 10px -2px rgba(28, 25, 23, 0.06);
+      z-index: 10;
+      position: relative;
+    }
+    .subtopic-card.is-important:hover {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #ffffff 65%);
+      box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.22), 0 4px 10px -2px rgba(28, 25, 23, 0.06);
+    }
+    .important-hover-star {
+      opacity: 0;
+      transform: scale(0.4) rotate(-35deg);
+      transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .subtopic-card.is-important:hover .important-hover-star {
+      opacity: 1;
+      transform: scale(1.15) rotate(0deg);
+    }
+    /* Hover Enlarge & Highlight for All Remaining Cards & Cells */
+    .hover-zoom-card {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  border-color 0.24s ease,
+                  background-color 0.24s ease;
+    }
+    .hover-zoom-card:hover {
+      transform: scale(1.028) translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(28, 25, 23, 0.12), 0 4px 10px -2px rgba(28, 25, 23, 0.05);
+      z-index: 10;
+      position: relative;
+    }
+    .hover-zoom-yt:hover {
+      border-color: #fb7185;
+      background-color: #fff1f2;
+      box-shadow: 0 12px 26px -6px rgba(225, 29, 72, 0.16);
+    }
+    .hover-zoom-book:hover {
+      border-color: #f59e0b;
+      background-color: #fffbeb;
+      box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.18);
+    }
+    .hover-zoom-pill {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  border-color 0.2s ease,
+                  background-color 0.2s ease;
+    }
+    .hover-zoom-pill:hover {
+      transform: scale(1.06) translateY(-1px);
+      border-color: #0d9488;
+      box-shadow: 0 8px 18px -4px rgba(13, 148, 136, 0.22);
+      z-index: 10;
+      position: relative;
+    }
+    /* Class & Degree Search Explorer Popover */
+    .level-explorer-panel {
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.14), transparent 50%),
+        linear-gradient(180deg, #1b1614 0%, #100d0c 100%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .level-col-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .level-col-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.08);
+      box-shadow: 0 10px 22px -10px rgba(245, 158, 11, 0.35);
+    }
+    .book-cover-art {
+      box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.72), inset 3px 0 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .book-cover-art:hover {
+      transform: scale(1.05) rotate(-1.5deg);
+      box-shadow: 0 14px 28px -6px rgba(245, 158, 11, 0.42), inset 3px 0 0 rgba(255, 255, 255, 0.4);
+    }
+    html, body {
+      overflow-x: hidden;
+      background-color: #fafaf9;
+      color: #1c1917;
+    }
+    /* Hero Orbital & Floating Study Cards */
+    .orbital-hero {
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 44%, rgba(102, 68, 44, 0.38) 0%, rgba(24, 19, 17, 0.94) 60%, #0d0a09 100%),
+        #0d0a09;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    .orbital-stars {
+      background-image:
+        radial-gradient(1px 1px at 14% 22%, rgba(255,255,255,0.45) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 28% 68%, rgba(251,191,36,0.35) 50%, transparent 100%),
+        radial-gradient(1px 1px at 72% 18%, rgba(255,255,255,0.4) 50%, transparent 100%),
+        radial-gradient(1px 1px at 84% 58%, rgba(255,255,255,0.3) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 44% 84%, rgba(255,255,255,0.35) 50%, transparent 100%),
+        radial-gradient(1px 1px at 62% 32%, rgba(251,191,36,0.3) 50%, transparent 100%);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) rotate(var(--tilt, 0deg)) scale(1); }
+      50% { transform: translate(-50%, -50%) translateY(-8px) rotate(var(--tilt, 0deg)) scale(1); }
+    }
+    .orbit-ring-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .orbit-card-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      pointer-events: auto;
+      z-index: 1;
+    }
+    .orbit-card-node:hover {
+      z-index: 15;
+    }
+    .orbit-card-node.is-center-occluded {
+      opacity: 0.22 !important;
+      filter: blur(1px) saturate(0.6);
+    }
+    .orbit-card-node.is-center-occluded:hover {
+      opacity: 1 !important;
+      filter: none;
+    }
+    .floating-poster {
+      animation: floatSlow 6.5s ease-in-out infinite;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.68);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+    .floating-poster:hover {
+      animation-play-state: paused !important;
+      transform: translate(-50%, -50%) translateY(-6px) rotate(0deg) scale(1.22) !important;
+      border-color: rgba(245, 185, 66, 0.95);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 185, 66, 0.35);
+    }
+    /* Slide Track Transition */
+    .slides-viewport {
+      width: 100%;
+      overflow: hidden;
+    }
+    .slides-track {
+      display: flex;
+      width: 300%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide-page {
+      width: 33.333333%;
+      flex-shrink: 0;
+    }
+    /* Cozy Pomodoro Page 3 Styling */
+    .pomodoro-zone {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(234, 88, 12, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 90%, rgba(20, 184, 166, 0.08), transparent 48%),
+        #120e0c;
+      color: #fafaf9;
+    }
+    .pomodoro-glass-card {
+      background: linear-gradient(160deg, rgba(38, 28, 23, 0.88) 0%, rgba(22, 17, 15, 0.94) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+      box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+    .pomodoro-glass-card:hover {
+      transform: scale(1.018) translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.48);
+      box-shadow: 0 30px 64px -16px rgba(0, 0, 0, 0.85), 0 0 28px rgba(245, 158, 11, 0.16);
+    }
+    @keyframes emberPulse {
+      0%, 100% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.22); }
+      50% { box-shadow: 0 0 46px rgba(245, 158, 11, 0.42); }
+    }
+    .timer-ring-glow {
+      animation: emberPulse 3.4s ease-in-out infinite;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  box-shadow 0.28s ease;
+    }
+    .timer-ring-glow:hover {
+      transform: scale(1.055);
+      border-color: rgba(251, 191, 36, 0.75);
+      box-shadow: 0 0 54px rgba(245, 158, 11, 0.48);
+    }
+    .pomo-zoom-item {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.22s ease,
+                  border-color 0.22s ease,
+                  background-color 0.22s ease;
+    }
+    .pomo-zoom-item:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.26);
+      z-index: 10;
+      position: relative;
+    }
+    /* Staggered Entrance Animation */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .reveal {
+      opacity: 0;
+      animation: fadeUpIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+    .delay-4 { animation-delay: 0.3s; }
+
+    /* Scroll-triggered Heading & Section Fade-Up Transition */
+    .scroll-fade-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-fade-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar for Wide Timetable Table */
+    .table-scroll::-webkit-scrollbar {
+      height: 7px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f5f5f4;
+      border-radius: 999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #d6d3d1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Sticky Dark Translucent Header -->
+  <header class="sticky top-0 z-30 bg-[#120f0e]/95 backdrop-blur-md border-b border-white/10 text-stone-200">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-15 py-2.5 flex items-center justify-between gap-4">
+      <!-- Brand + Quick Subject Strip on Left -->
+      <div class="flex items-center gap-4 min-w-0">
+        <div class="brand-shine-group shrink-0" title="StudyForge — Back to Topic Guide">
+          <div class="brand-shine-badge w-8 h-8 rounded-xl bg-amber-400 text-stone-950 font-extrabold text-xs flex items-center justify-center shadow-sm">
+            SF
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="brand-shine-title font-bold text-white text-base tracking-tight">StudyForge</span>
+            <span class="hidden xl:inline text-[11px] text-stone-400">Study Guide &amp; Planner</span>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1 text-xs text-stone-400 border-l border-white/10 pl-3.5">
+          <button type="button" data-chip="Operating Systems" class="px-2.5 py-1 rounded-lg hover:bg-white/10 hover:text-amber-300 transition cursor-pointer">OS</button>
+          <button type="button" data-chip="Data Structures & Algorithms" class="px-2.5 py-1 rounded-lg hover:bg-white/10 hover:text-amber-300 transition cursor-pointer">DSA</button>
+          <button type="button" data-chip="Thermodynamics" class="px-2.5 py-1 rounded-lg hover:bg-white/10 hover:text-amber-300 transition cursor-pointer">Thermo</button>
+          <button type="button" data-chip="Linear Algebra" class="px-2.5 py-1 rounded-lg hover:bg-white/10 hover:text-amber-300 transition cursor-pointer">Linear Algebra</button>
+        </div>
+      </div>
+
+      <!-- Slide Switcher Pills -->
+      <nav class="flex items-center bg-white/5 p-1 rounded-full border border-white/10 shrink-0" aria-label="Page Switcher">
+        <button
+          type="button"
+          id="tabBtn0"
+          class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-400 text-stone-950 shadow-sm"
+        >
+          1. Topic Guide
+        </button>
+        <button
+          type="button"
+          id="tabBtn1"
+          class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-300 hover:text-white"
+        >
+          2. Study Timetable
+        </button>
+        <button
+          type="button"
+          id="tabBtn2"
+          class="px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-300 hover:text-white"
+        >
+          3. Pomodoro
+        </button>
+      </nav>
+
+      <!-- Quick Focus Search Icon + Save Status & Reset on Right -->
+      <div id="quickSearchExplorerWrap" class="relative flex items-center gap-2.5 shrink-0">
+        <button
+          type="button"
+          id="navSearchTrigger"
+          title="Browse Class 1 to Graduation & Books (/)"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 hover:bg-amber-400/20 hover:border-amber-300/50 border border-white/10 text-stone-300 hover:text-amber-200 text-xs transition cursor-pointer"
+        >
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="hidden xl:inline text-stone-300 font-medium">Quick Search</span>
+          <kbd class="hidden xl:inline text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-amber-200">/</kbd>
+        </button>
+        <span id="saveStatus" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-amber-300 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-full">
+          <i class="fa-solid fa-check text-[10px]"></i> Saved
+        </span>
+        <button
+          type="button"
+          id="resetAllBtn"
+          title="Reset all saved data"
+          class="px-3 py-1 rounded-full text-xs font-medium text-stone-300 hover:text-rose-300 hover:bg-rose-500/15 border border-white/15 transition cursor-pointer"
+        >
+          Reset
+        </button>
+
+        <!-- Hover / Click Class 1 to Graduation & Books Search Popover -->
+        <div
+          id="classBookSearchPopover"
+          class="level-explorer-panel hidden fixed sm:absolute right-2 sm:right-0 top-14 w-[94vw] sm:w-[680px] lg:w-[760px] max-h-[68vh] overflow-y-auto rounded-2xl p-3.5 sm:p-4 z-50 text-stone-100"
+        >
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/35 text-amber-300 flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-compass"></i>
+              </span>
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Academic &amp; Degree Search</span>
+                <h3 class="font-editorial text-xl sm:text-2xl text-white leading-tight">Class 1 to Graduation &amp; Books</h3>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-1 sm:max-w-[260px] bg-white/[0.06] border border-white/15 focus-within:border-amber-300/60 rounded-xl px-2.5 py-1.5 transition">
+              <i class="fa-solid fa-magnifying-glass text-amber-300 text-xs"></i>
+              <input
+                type="text"
+                id="popoverLevelFilterInput"
+                placeholder="Search class, degree, book..."
+                class="w-full bg-transparent text-xs text-white placeholder-stone-400 focus:outline-none"
+              />
+              <button
+                type="button"
+                id="closePopoverBtn"
+                title="Close"
+                class="text-stone-400 hover:text-white text-xs cursor-pointer"
+              >
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Columns: Class 1 to Graduation & Degrees -->
+          <div class="mt-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                <i class="fa-solid fa-graduation-cap mr-1"></i>1. Class 1 – Graduation &amp; Degrees
+              </span>
+              <span id="selectedLevelLabel" class="text-[11px] font-semibold text-teal-300"></span>
+            </div>
+            <div id="classDegreeColumnsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- Dedicated Book Section for Selected Level -->
+          <div id="levelBooksSection" class="mt-3.5 pt-3 border-t border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  <i class="fa-solid fa-book-bookmark mr-1"></i>2. Subjects &amp; Book Covers
+                </span>
+                <p id="levelBooksSubtitle" class="text-[11px] text-stone-400 mt-0.5"></p>
+              </div>
+              <button
+                type="button"
+                id="applyLevelToGuideBtn"
+                class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-[11px] transition cursor-pointer"
+              >
+                Load Topic Guide →
+              </button>
+            </div>
+            <div id="levelSubjectsChips" class="flex flex-wrap gap-1.5 mb-2.5"></div>
+            <div id="levelBooksGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Horizontal Slider Viewport -->
+  <main class="slides-viewport flex-1">
+    <div id="slidesTrack" class="slides-track">
+
+      <!-- =========================================================
+           PAGE 1: ORBITAL HERO + TOPIC SEARCH + STUDY GUIDE
+           ========================================================= -->
+      <section class="slide-page">
+        <!-- Full-Width Dark Orbital Hero Banner -->
+        <div id="orbitalHeroZone" class="orbital-hero orbital-stars text-white border-b border-stone-800 cursor-grab active:cursor-grabbing">
+          <!-- Subtle Concentric Orbital Rings -->
+          <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-[740px] h-[520px] rounded-full border border-amber-200/[0.07]"></div>
+            <div class="absolute w-[1080px] h-[640px] rounded-full border border-amber-200/[0.05]"></div>
+            <div class="absolute w-[1380px] h-[740px] rounded-full border border-amber-200/[0.03]"></div>
+          </div>
+
+          <!-- Interactive 360° Orbital Subject & Book Poster Ring (Behind Text) -->
+          <div id="orbitCardsStage" class="orbit-ring-stage hidden md:block"></div>
+
+          <!-- Center Editorial Headline & Amber Pill Search Bar (Always in Front) -->
+          <div class="relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16 text-center pointer-events-none">
+            <h1 class="reveal font-editorial text-5xl sm:text-7xl lg:text-[84px] font-normal tracking-tight leading-[0.95] text-stone-50 drop-shadow-[0_8px_32px_rgba(13,10,9,0.95)]">
+              Every topic.<br />
+              Every book.<br />
+              Every answer.
+            </h1>
+
+            <p class="reveal delay-1 mt-5 text-stone-200 text-sm sm:text-base max-w-xl mx-auto leading-relaxed drop-shadow-[0_4px_16px_rgba(13,10,9,0.9)]">
+              What’s high-yield, what’s in your syllabus, and whether a lecture is worth your evening. Every subject, book and exam question, mapped in seconds.
+            </p>
+
+            <!-- Amber Pill Search Form -->
+            <form id="topicSearchForm" class="reveal delay-2 mt-8 max-w-2xl mx-auto space-y-3.5 pointer-events-auto">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-[#f5b942] rounded-2xl sm:rounded-full p-1.5 shadow-[0_14px_44px_rgba(245,185,66,0.3)] border border-amber-200/70">
+                <div class="flex items-center flex-1 pl-4 pr-2 py-2 sm:py-1.5">
+                  <i class="fa-solid fa-magnifying-glass text-stone-900/80 text-sm mr-2.5"></i>
+                  <input
+                    type="text"
+                    id="topicInput"
+                    placeholder="Operating Systems"
+                    class="w-full bg-transparent text-stone-950 placeholder-stone-900/70 font-medium text-sm focus:outline-none"
+                    required
+                  />
+                </div>
+
+                <div class="hidden sm:block w-px h-6 bg-stone-900/20"></div>
+
+                <div class="flex items-center sm:w-48 px-4 sm:px-2.5 py-2 sm:py-1.5 border-t sm:border-t-0 border-stone-900/15">
+                  <input
+                    type="text"
+                    id="courseInput"
+                    placeholder="Exam (GATE, JEE)"
+                    class="w-full bg-transparent text-stone-950 placeholder-stone-900/65 font-medium text-xs sm:text-sm focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    id="slashShortcutHint"
+                    title="Click or press / to open Class & Book Search"
+                    class="hidden sm:inline-flex items-center justify-center w-6 h-6 rounded-md bg-stone-950/15 hover:bg-stone-950/30 text-stone-900 text-xs font-bold shrink-0 ml-1 transition cursor-pointer"
+                  >/</button>
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl sm:rounded-full bg-stone-950 hover:bg-stone-800 text-amber-300 font-semibold text-xs sm:text-sm transition cursor-pointer shrink-0"
+                >
+                  Get Guide
+                </button>
+              </div>
+
+              <!-- "Trending today:" Topic Pills Row -->
+              <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-xs">
+                <span class="text-stone-400 font-medium mr-1">Trending today:</span>
+                <div id="quickChipsContainer" class="flex flex-wrap justify-center gap-1.5"></div>
+                <span id="ytExamTag" class="text-[11px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 rounded-full hidden">
+                  <i class="fa-brands fa-youtube mr-1"></i>Exam added to YouTube
+                </span>
+              </div>
+            </form>
+
+            <!-- Bottom Orbit Hint & Pause Motion Toggle -->
+            <div class="reveal delay-3 mt-8 flex items-center justify-center gap-4 text-[11px] text-stone-400 pointer-events-auto bg-[#120f0e]/75 backdrop-blur-sm border border-white/10 rounded-full px-4 py-1.5 w-fit mx-auto">
+              <span class="hidden md:inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-arrows-left-right text-amber-400/80"></i>
+                Drag to spin the orbit
+              </span>
+              <span class="md:hidden inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-hand-pointer text-amber-400/80"></i>
+                Tap any topic pill above
+              </span>
+              <span class="text-stone-600 hidden md:inline">•</span>
+              <button
+                type="button"
+                id="toggleOrbitMotionBtn"
+                class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-stone-300 hover:text-white transition cursor-pointer"
+              >
+                <i id="orbitMotionIcon" class="fa-solid fa-pause text-[10px]"></i>
+                <span id="orbitMotionLabel">Pause Motion</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Guide Results Container -->
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+          <div id="studyGuideSection" class="space-y-6">
+            <!-- Guide Header Card -->
+            <div class="hover-zoom-card bg-white border border-stone-200 hover:border-teal-300 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span id="guideCourseBadge" class="inline-block text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md mb-1.5">
+                  Computer Science Engineering
+                </span>
+                <div class="inline-block">
+                  <h2 id="guideTitle" class="font-topic-display text-3xl sm:text-4xl font-normal text-stone-900 leading-tight">Operating Systems</h2>
+                  <div id="guideTitleUnderline" class="topic-underline-bar active mt-1"></div>
+                </div>
+                <p id="guideOverview" class="text-sm text-stone-600 mt-2 max-w-2xl"></p>
+              </div>
+
+              <div class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 min-w-[185px]">
+                <div class="flex items-center justify-between text-xs font-semibold text-stone-700 mb-1.5">
+                  <span>Syllabus Progress</span>
+                  <span id="progressText" class="text-teal-700 font-bold">0%</span>
+                </div>
+                <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                  <div id="progressBar" class="h-full bg-teal-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-Column Study Content -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Left Column: Subtopics & Important Topics -->
+              <div id="subtopicsBoxCard" class="relative lg:col-span-7 bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4 transition-all duration-300">
+                <div id="subtopicsCompletionPopup" class="hidden fixed sm:absolute top-1/2 left-1/2 z-30 w-[90%] max-w-sm rounded-2xl bg-stone-950 text-white border-2 border-amber-400 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] text-center celebration-popup-card">
+                  <div class="w-12 h-12 mx-auto rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-300 flex items-center justify-center text-xl mb-2.5">
+                    <i class="fa-solid fa-trophy"></i>
+                  </div>
+                  <div class="text-[11px] font-extrabold uppercase tracking-widest text-amber-300">Syllabus Conquered!</div>
+                  <h4 id="celebrationTopicTitle" class="font-editorial text-2xl sm:text-3xl text-white mt-0.5">All Subtopics Complete</h4>
+                  <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">
+                    You checked off every subtopic for this module. Take a well-earned breather or jump to your timetable!
+                  </p>
+                  <button
+                    type="button"
+                    id="dismissCelebrationBtn"
+                    class="mt-4 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-sparkles"></i> Awesome!
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-lg font-bold text-stone-900">Subtopics &amp; Important Areas</h3>
+                    <p class="text-xs text-stone-500">Tick topics as you finish revising them.</p>
+                  </div>
+                  <div class="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl">
+                    <button type="button" id="filterAllBtn" class="px-3 py-1 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-sm cursor-pointer">
+                      All Subtopics
+                    </button>
+                    <button type="button" id="filterImpBtn" class="px-3 py-1 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer">
+                      Important Only
+                    </button>
+                  </div>
+                </div>
+
+                <ul id="subtopicsList" class="space-y-3"></ul>
+
+                <!-- Bold Fancy Motivational Quote Banner Below Subtopics -->
+                <div id="subtopicQuoteBanner" class="quote-fancy-card mt-5 p-5 sm:p-6 rounded-2xl">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-900 bg-amber-200/80 px-2.5 py-0.5 rounded-full">
+                      <i class="fa-solid fa-fire-flame-curved text-amber-700"></i> Study Fuel
+                    </span>
+                    <button
+                      type="button"
+                      id="nextQuoteBtn"
+                      title="Show another motivational quote"
+                      class="inline-flex items-center gap-1 text-xs font-bold text-amber-950 hover:text-amber-800 bg-white/75 hover:bg-white border border-amber-300/80 px-2.5 py-1 rounded-full transition cursor-pointer"
+                    >
+                      <i class="fa-solid fa-rotate text-[11px]"></i> Next Quote
+                    </button>
+                  </div>
+                  <p id="subtopicQuoteText" class="quote-fancy-text text-2xl sm:text-3xl font-bold text-stone-950 leading-snug"></p>
+                  <p id="subtopicQuoteSub" class="text-xs font-bold text-amber-900/80 mt-2 tracking-wide"></p>
+                </div>
+              </div>
+
+              <!-- Right Column: YouTube Lectures & Recommended Books -->
+              <div class="lg:col-span-5 space-y-6">
+                <!-- YouTube Lectures -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-brands fa-youtube text-rose-600 text-lg"></i>
+                    <h3 class="text-lg font-bold text-stone-900">YouTube Study Links</h3>
+                  </div>
+                  <div id="youtubeList" class="space-y-3"></div>
+                </div>
+
+                <!-- Recommended Books -->
+                <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-4">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-amber-600 text-base"></i>
+                    <h3 class="text-lg font-bold text-stone-900">Recommended Books</h3>
+                  </div>
+                  <div id="booksList" class="space-y-3"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Next Slide Prompt -->
+            <div class="bg-teal-900 text-white rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-base sm:text-lg">Ready to organize your study week?</h3>
+                <p class="text-teal-100 text-xs sm:text-sm mt-0.5">
+                  Slide to Page 2 to add your subjects, topics, and full-day time slots into a custom timetable.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  id="goToTimetableBtn"
+                  class="px-5 py-2.5 rounded-xl bg-white text-teal-900 hover:bg-teal-50 font-semibold text-sm transition cursor-pointer"
+                >
+                  Go to Timetable →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 2: CUSTOM SUBJECTS, TIMINGS & 7-DAY TIMETABLE
+           ========================================================= -->
+      <section class="slide-page timetable-zone">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+          <!-- Page 2 Header -->
+          <div class="timetable-sheet rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-900 bg-amber-100 border border-amber-300/80 px-3 py-1 rounded-full">
+                <i class="fa-regular fa-calendar-check text-amber-700"></i> Weekly Planner
+              </span>
+              <h2 class="timetable-heading-serif text-3xl sm:text-5xl font-semibold text-stone-900 mt-2">
+                Custom Study Timetable
+              </h2>
+              <p class="text-sm text-stone-600 mt-1.5 max-w-2xl leading-relaxed">
+                Pick active days, customize daily slot timings, add subjects and topics, and tick off completed sessions.
+              </p>
+            </div>
+            <button
+              type="button"
+              id="backToGuideBtn"
+              class="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-amber-300 font-semibold text-xs sm:text-sm transition cursor-pointer shrink-0 self-start sm:self-auto shadow-sm"
+            >
+              ← Back to Topic Guide
+            </button>
+          </div>
+
+          <!-- Controls Grid: Days, Slot Timings, Subjects & Topics -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left 7 Cols: Days & Slot Timings -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="timetable-sheet rounded-2xl p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-extrabold text-stone-900">1. Active Days &amp; Daily Slots</h3>
+                    <p class="text-xs text-stone-500">Choose which days of the week to include and how many slots per day.</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      id="selectWeekdaysBtn"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 transition cursor-pointer"
+                    >
+                      Mon–Fri
+                    </button>
+                    <button
+                      type="button"
+                      id="selectAllDaysBtn"
+                      class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 transition cursor-pointer"
+                    >
+                      All 7 Days
+                    </button>
+                  </div>
+                </div>
+
+                <div id="dayCheckboxes" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-stone-200/80">
+                  <div>
+                    <label for="slotsPerDaySelect" class="block text-xs font-bold text-stone-700 mb-1.5">
+                      Slots Per Day
+                    </label>
+                    <select
+                      id="slotsPerDaySelect"
+                      class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-600"
+                    >
+                      <option value="2">2 Slots / Day</option>
+                      <option value="3">3 Slots / Day</option>
+                      <option value="4" selected>4 Slots / Day</option>
+                      <option value="5">5 Slots / Day</option>
+                      <option value="6">6 Slots / Day</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="repeatModeSelect" class="block text-xs font-bold text-stone-700 mb-1.5">
+                      Topic Distribution Mode
+                    </label>
+                    <select
+                      id="repeatModeSelect"
+                      class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-800 focus:outline-none focus:border-teal-600"
+                    >
+                      <option value="cycle">Cycle &amp; Repeat Across Slots</option>
+                      <option value="single">Single Pass (Buffer Remaining Slots)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Customize Slot Timings -->
+                <div class="pt-3 border-t border-stone-200/80 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-stone-700">
+                      Customize Slot Timings
+                    </span>
+                    <button
+                      type="button"
+                      id="resetTimingsBtn"
+                      class="text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer"
+                    >
+                      Reset Default Timings
+                    </button>
+                  </div>
+                  <div id="slotTimingsEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Add Subjects & Topics -->
+            <div class="lg:col-span-5">
+              <div class="timetable-sheet rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-extrabold text-stone-900">2. Subjects &amp; Topics Queue</h3>
+                    <p class="text-xs text-stone-500">Comma-separated topics rotate evenly across your slots.</p>
+                  </div>
+                  <button
+                    type="button"
+                    id="clearSubjectsBtn"
+                    class="text-xs font-semibold text-rose-600 hover:text-rose-800 cursor-pointer"
+                  >
+                    Clear All
+                  </button>
+                </div>
+
+                <form id="addSubjectForm" class="space-y-3">
+                  <div>
+                    <label for="subjectNameInput" class="block text-xs font-bold text-stone-700 mb-1">
+                      Subject Name
+                    </label>
+                    <input
+                      type="text"
+                      id="subjectNameInput"
+                      placeholder="e.g., Operating Systems"
+                      class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-teal-600"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="subjectTopicsInput" class="block text-xs font-bold text-stone-700 mb-1">
+                      Topics (comma separated)
+                    </label>
+                    <input
+                      type="text"
+                      id="subjectTopicsInput"
+                      placeholder="e.g., Deadlocks, CPU Scheduling, Paging"
+                      class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:border-teal-600"
+                      required
+                    />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      class="flex-1 py-2.5 px-4 rounded-xl bg-teal-800 hover:bg-teal-900 text-white font-semibold text-xs transition cursor-pointer"
+                    >
+                      + Add Subject
+                    </button>
+                    <button
+                      type="button"
+                      id="generateTimetableBtn"
+                      class="py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs transition cursor-pointer"
+                    >
+                      Regenerate Grid
+                    </button>
+                  </div>
+                </form>
+
+                <div id="subjectQueueList" class="space-y-2.5 pt-2 max-h-72 overflow-y-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generated Weekly Timetable Grid -->
+          <div class="timetable-sheet rounded-2xl overflow-hidden">
+            <div class="px-6 py-4 bg-stone-900 text-white flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-base">Weekly Schedule Grid</h3>
+                <p id="timetableSummaryText" class="text-xs text-stone-300 mt-0.5"></p>
+              </div>
+              <span
+                id="timetableCompletionBadge"
+                class="text-xs font-bold bg-amber-400 text-stone-950 px-3 py-1 rounded-full"
+              >
+                0 / 0 Sessions Done
+              </span>
+            </div>
+
+            <div class="table-scroll overflow-x-auto">
+              <table class="timetable-grid-table w-full text-left border-collapse min-w-[760px]">
+                <thead id="timetableHead" class="border-b border-stone-200 text-xs uppercase"></thead>
+                <tbody id="timetableBody" class="divide-y divide-stone-200 text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Weekly Study Analytics, Subject Breakdown & Next Up Focus Card (Fills Below Timetable) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left 7 Cols: Subject-Wise Weekly Workload & Completion Breakdown -->
+            <div class="lg:col-span-7 timetable-sheet rounded-2xl p-6 flex flex-col justify-between space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">
+                    <i class="fa-solid fa-chart-pie text-teal-700"></i> Weekly Balance
+                  </span>
+                  <h3 class="timetable-heading-serif text-2xl font-semibold text-stone-900 mt-1">
+                    Subject Workload &amp; Mastery Tracker
+                  </h3>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span id="weeklyHoursEstimate" class="font-bold text-stone-800 bg-amber-100/80 border border-amber-300/70 px-3 py-1 rounded-full">
+                    0h Scheduled
+                  </span>
+                  <span id="weeklyCompletionPct" class="font-bold text-teal-900 bg-teal-100/80 border border-teal-300/70 px-3 py-1 rounded-full">
+                    0% Done
+                  </span>
+                </div>
+              </div>
+
+              <div id="subjectWorkloadBars" class="space-y-3"></div>
+
+              <div class="pt-3 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500">
+                <span>Tip: Check off slots in the grid above to watch your subject mastery bars fill up automatically.</span>
+                <button
+                  type="button"
+                  id="markAllSessionsDoneBtn"
+                  class="font-bold text-teal-800 hover:text-teal-950 underline underline-offset-2 cursor-pointer"
+                >
+                  Complete All Slots
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Next Up Session & Exam Target Countdown -->
+            <div class="lg:col-span-5 timetable-sheet rounded-2xl p-6 flex flex-col justify-between space-y-5 bg-gradient-to-br from-amber-50/70 via-white to-teal-50/40">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-900 bg-amber-200/70 px-2.5 py-0.5 rounded-full">
+                    <i class="fa-solid fa-bolt text-amber-700"></i> Up Next on Your Grid
+                  </span>
+                  <span id="nextSessionDayBadge" class="text-[11px] font-bold text-stone-600 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-full">
+                    Mon • Slot 1
+                  </span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-stone-900 text-white space-y-1.5 shadow-md">
+                  <div id="nextSessionSubject" class="text-xs font-bold uppercase tracking-wider text-amber-300">
+                    Operating Systems
+                  </div>
+                  <div id="nextSessionTopic" class="font-editorial text-2xl sm:text-3xl text-white leading-tight">
+                    CPU Scheduling
+                  </div>
+                  <div id="nextSessionTime" class="text-xs text-stone-300 flex items-center gap-1.5 pt-1">
+                    <i class="fa-regular fa-clock text-amber-400"></i>
+                    <span>08:00 – 09:30 AM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Action Row: Start Pomodoro or Open Guide for Next Topic -->
+              <div class="space-y-2.5 pt-2">
+                <button
+                  type="button"
+                  id="launchNextSessionPomoBtn"
+                  class="w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-play"></i>
+                  <span>Start 25m Pomodoro for Next Topic →</span>
+                </button>
+                <button
+                  type="button"
+                  id="openNextSessionGuideBtn"
+                  class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-800 font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-book-open text-teal-700"></i>
+                  <span>Open Study Guide for This Topic</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           PAGE 3: COZY POMODORO FOCUS STUDIO & SOUNDSCAPES
+           ========================================================= -->
+      <section class="slide-page pomodoro-zone">
+        <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-8">
+          <!-- Page 3 Cozy Cabin Header -->
+          <div class="pomodoro-glass-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 border border-amber-300/30 px-3 py-1 rounded-full">
+                <i class="fa-solid fa-mug-hot"></i> Cozy Midnight Study Lounge
+              </span>
+              <h2 class="font-editorial text-4xl sm:text-6xl font-normal text-white mt-2 leading-none">
+                Pomodoro Focus Studio
+              </h2>
+              <p class="text-sm text-stone-300 mt-2 max-w-2xl leading-relaxed">
+                Warm amber lighting, clockwork focus intervals, a single daily target, and layered ambient soundscapes built for deep study.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                id="pomoBackToGuideBtn"
+                class="pomo-zoom-item px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-stone-200 font-semibold text-xs sm:text-sm transition cursor-pointer"
+              >
+                ← Topic Guide
+              </button>
+              <button
+                type="button"
+                id="pomoGoToTimetableBtn"
+                class="pomo-zoom-item px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Timetable →
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Pomodoro Grid: Left Timer Dial, Right Today's Goal & Ambient Soundscapes -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left 7 Cols: Timer Card -->
+            <div class="lg:col-span-7 pomodoro-glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6">
+              <div class="inline-flex flex-wrap items-center justify-center gap-1.5 bg-black/40 p-1.5 rounded-2xl border border-white/10">
+                <button
+                  type="button"
+                  data-pomo-mode="focus"
+                  class="pomo-mode-btn pomo-zoom-item px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-stone-950 shadow-sm transition cursor-pointer"
+                >
+                  Focus (25m)
+                </button>
+                <button
+                  type="button"
+                  data-pomo-mode="short"
+                  class="pomo-mode-btn pomo-zoom-item px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-300 hover:text-white transition cursor-pointer"
+                >
+                  Short Break (5m)
+                </button>
+                <button
+                  type="button"
+                  data-pomo-mode="long"
+                  class="pomo-mode-btn pomo-zoom-item px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-300 hover:text-white transition cursor-pointer"
+                >
+                  Long Break (15m)
+                </button>
+              </div>
+
+              <div class="timer-ring-glow w-56 h-56 sm:w-64 sm:h-64 mx-auto rounded-full border-4 border-amber-400/50 bg-gradient-to-b from-[#2b1f19] to-[#15100e] flex flex-col items-center justify-center">
+                <span id="pomoModeLabel" class="text-xs font-bold uppercase tracking-widest text-amber-300">
+                  Deep Focus Session
+                </span>
+                <div id="pomoTimeDisplay" class="font-editorial text-6xl sm:text-7xl text-white tracking-tight mt-1">
+                  25:00
+                </div>
+                <span id="pomoCycleBadge" class="text-xs text-stone-400 mt-1.5">
+                  Sessions Completed: 0
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  id="pomoStartPauseBtn"
+                  class="pomo-zoom-item inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition cursor-pointer"
+                >
+                  <i id="pomoStartPauseIcon" class="fa-solid fa-play"></i>
+                  <span id="pomoStartPauseText">Start Focus</span>
+                </button>
+                <button
+                  type="button"
+                  id="pomoResetBtn"
+                  class="pomo-zoom-item inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-stone-200 font-semibold text-sm transition cursor-pointer"
+                >
+                  <i class="fa-solid fa-rotate-left"></i>
+                  <span>Reset</span>
+                </button>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span class="text-stone-400 mr-1">Custom minutes:</span>
+                <button type="button" data-custom-mins="15" class="pomo-zoom-item px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-stone-200 font-semibold cursor-pointer">15m</button>
+                <button type="button" data-custom-mins="25" class="pomo-zoom-item px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-stone-200 font-semibold cursor-pointer">25m</button>
+                <button type="button" data-custom-mins="45" class="pomo-zoom-item px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-stone-200 font-semibold cursor-pointer">45m</button>
+                <button type="button" data-custom-mins="60" class="pomo-zoom-item px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-stone-200 font-semibold cursor-pointer">60m</button>
+                <button
+                  type="button"
+                  id="pomoTickToggleBtn"
+                  title="Toggle mechanical clock ticking sound during timer"
+                  class="pomo-zoom-item inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 font-semibold transition cursor-pointer"
+                >
+                  <i class="fa-regular fa-clock text-[11px]"></i>
+                  <span id="pomoTickLabel">Clock Tick: On</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Today's Goal + Cozy Ambient Soundscapes -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Today's Goal Card -->
+              <div class="pomodoro-glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-amber-400"></i>
+                    <span>Goal of Today</span>
+                  </h3>
+                  <span id="todayGoalStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                    In Progress
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <input
+                    type="text"
+                    id="todayGoalInput"
+                    placeholder="e.g., Finish 3 OS scheduling numericals"
+                    class="flex-1 rounded-xl bg-black/40 border border-white/15 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-stone-400 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    id="toggleGoalDoneBtn"
+                    title="Mark today's goal complete"
+                    class="pomo-zoom-item px-3.5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition cursor-pointer shrink-0"
+                  >
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                </div>
+
+                <div id="todayGoalDisplay" class="text-xs text-stone-300 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2.5 leading-relaxed">
+                  Set your #1 study target above to stay anchored during every Pomodoro block.
+                </div>
+              </div>
+
+              <!-- Cozy Soundscapes Mixer -->
+              <div class="pomodoro-glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                      <i class="fa-solid fa-headphones text-amber-400"></i>
+                      <span>Cozy Soundscapes</span>
+                    </h3>
+                    <p class="text-xs text-stone-400 mt-0.5">Layer warm ambient audio while you focus.</p>
+                  </div>
+                  <span id="activeSoundCountBadge" class="text-[11px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/25 px-2.5 py-0.5 rounded-full">
+                    0 Active
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <button
+                    type="button"
+                    data-sound-toggle="lofi"
+                    class="sound-toggle-btn pomo-zoom-item flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-stone-300 transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-music text-lg text-amber-300"></i>
+                    <span class="text-xs font-bold">Lo-Fi Beats</span>
+                    <span class="sound-state-pill text-[10px] uppercase tracking-wider opacity-75">Off</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-sound-toggle="rain"
+                    class="sound-toggle-btn pomo-zoom-item flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-stone-300 transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-cloud-rain text-lg text-sky-300"></i>
+                    <span class="text-xs font-bold">Soft Rain</span>
+                    <span class="sound-state-pill text-[10px] uppercase tracking-wider opacity-75">Off</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-sound-toggle="fire"
+                    class="sound-toggle-btn pomo-zoom-item flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-stone-300 transition cursor-pointer"
+                  >
+                    <i class="fa-solid fa-fire text-lg text-orange-400"></i>
+                    <span class="text-xs font-bold">Fireplace</span>
+                    <span class="sound-state-pill text-[10px] uppercase tracking-wider opacity-75">Off</span>
+                  </button>
+                </div>
+
+                <div class="pt-2 space-y-1.5">
+                  <div class="flex items-center justify-between text-xs text-stone-300">
+                    <label for="soundMasterVolume" class="font-semibold">Ambient Volume</label>
+                    <span id="soundVolumeLabel" class="font-bold text-amber-300">55%</span>
+                  </div>
+                  <input
+                    type="range"
+                    id="soundMasterVolume"
+                    min="0"
+                    max="100"
+                    value="55"
+                    class="w-full accent-amber-400 cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, STUDY DATA & MOTIVATIONAL QUOTES
+    // =========================================================================
+    const STORAGE_KEY = "studyforge_app_state_v1";
+    const DAYS_OF_WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const DEFAULT_SLOTS = [
+      { label: "Slot 1", time: "08:00 – 09:30 AM" },
+      { label: "Slot 2", time: "10:00 – 11:30 AM" },
+      { label: "Slot 3", time: "02:00 – 03:30 PM" },
+      { label: "Slot 4", time: "04:00 – 05:30 PM" },
+      { label: "Slot 5", time: "06:30 – 08:00 PM" },
+      { label: "Slot 6", time: "08:30 – 10:00 PM" }
+    ];
+
+    const STUDY_MOTIVATION_QUOTES = [
+      {
+        quote: "“Small daily wins compound into mastery when every other person quits halfway through the syllabus.”",
+        sub: "Stay consistent • One subtopic at a time"
+      },
+      {
+        quote: "“Clarity comes after the confusion of struggling with a hard problem—never before you try.”",
+        sub: "Lean into the hard concepts • Active recall wins"
+      },
+      {
+        quote: "“Your future exam self is cheering for every focused hour you protect today.”",
+        sub: "Deep work beats long hours • Protect your focus blocks"
+      },
+      {
+        quote: "“Don’t aim to finish fast; aim to understand so deeply that nothing surprises you on test day.”",
+        sub: "Concept first • Speed follows understanding"
+      },
+      {
+        quote: "“Every diagram drawn, every bug traced, and every formula derived builds unshakeable confidence.”",
+        sub: "Practice by doing • Turn notes into problems"
+      },
+      {
+        quote: "“You don’t need a burst of motivation to start—just open the notes and complete the next box.”",
+        sub: "Action creates momentum • Start with one tick"
+      },
+      {
+        quote: "“Mastery is built on ordinary afternoons where you kept going even when nobody was watching.”",
+        sub: "Quiet discipline • Big results"
+      }
+    ];
+
+    const BUILT_IN_GUIDES = {
+      "Operating Systems": {
+        course: "Computer Science Engineering",
+        title: "Operating Systems",
+        overview: "Understand how modern operating systems schedule CPU time, coordinate concurrent threads, prevent deadlocks, and manage virtual memory safely.",
+        subtopics: [
+          { id: "os-1", name: "Process States, PCB & Context Switching", tag: "High Weightage", important: true, description: "Transitions between Ready, Running, Waiting, and Terminated states, plus register/stack context save & restore overhead." },
+          { id: "os-2", name: "CPU Scheduling Algorithms (FCFS, SJF, SRTF, RR)", tag: "Must-Know", important: true, description: "Compute turnaround time, waiting time, response time, and analyze starvation vs. time quantum trade-offs." },
+          { id: "os-3", name: "Synchronization, Semaphores & Classic IPC Problems", tag: "Exam Core", important: true, description: "Race conditions, critical sections, mutex locks, counting semaphores, Producer-Consumer, and Readers-Writers." },
+          { id: "os-4", name: "Deadlocks: Coffman Conditions, Banker’s & RAG", tag: "High Weightage", important: true, description: "Mutual exclusion, hold-and-wait, no preemption, circular wait; safe vs. unsafe states and avoidance." },
+          { id: "os-5", name: "Paging, Segmentation & Page Replacement (LRU/Optimal)", tag: "Core", important: false, description: "Page tables, TLB hit/miss calculations, internal vs. external fragmentation, and Belady’s anomaly." },
+          { id: "os-6", name: "File Systems, Inodes & Disk Scheduling", tag: "Core", important: false, description: "Contiguous, linked, and indexed allocation; FCFS, SSTF, SCAN, and C-SCAN head movement calculations." }
+        ],
+        youtube: [
+          { title: "Operating Systems Complete Core Concepts & Numericals", channel: "Gate Smashers", badge: "Crash & Deep Dive", url: "https://www.youtube.com/results?search_query=Operating+Systems+Gate+Smashers" },
+          { title: "OS Processes, Threads, Scheduling & Deadlocks Visualized", channel: "Neso Academy", badge: "Step-by-Step", url: "https://www.youtube.com/results?search_query=Operating+Systems+Neso+Academy" }
+        ],
+        books: [
+          { title: "Operating System Concepts (10th Ed.)", author: "Silberschatz, Galvin & Gagne", chapters: "Ch. 3–9 (Processes, Scheduling, Deadlocks, Memory)", url: "https://www.google.com/search?q=Operating+System+Concepts+Silberschatz+book" },
+          { title: "Operating Systems: Three Easy Pieces (OSTEP)", author: "Remzi & Andrea Arpaci-Dusseau", chapters: "Virtualization, Concurrency & Persistence", url: "https://pages.cs.wisc.edu/~remzi/OSTEP/" }
+        ]
+      },
+      "Data Structures & Algorithms": {
+        course: "Computer Science & Coding Interviews",
+        title: "Data Structures & Algorithms",
+        overview: "Master asymptotic analysis, recursion, trees, graphs, and dynamic programming to write fast, clean solutions under time constraints.",
+        subtopics: [
+          { id: "dsa-1", name: "Asymptotic Complexity & Recurrence Relations (Master Theorem)", tag: "Must-Know", important: true, description: "Big-O, Theta, Omega bounds and solving T(n) = aT(n/b) + f(n) recurrences accurately." },
+          { id: "dsa-2", name: "Binary Trees, BSTs, Heaps & Tree Traversals", tag: "High Weightage", important: true, description: "BFS/DFS, lowest common ancestor, height-balanced trees, and min/max heap priority queues." },
+          { id: "dsa-3", name: "Graph Traversals, Topological Sort & Shortest Paths", tag: "Must-Know", important: true, description: "BFS, DFS, cycle detection, Kahn’s algorithm, Dijkstra, Bellman-Ford, and Floyd-Warshall." },
+          { id: "dsa-4", name: "Dynamic Programming (0/1 Knapsack, LCS, LIS, Grid DP)", tag: "High Weightage", important: true, description: "Identify overlapping subproblems and optimal substructure; transition from memoization to tabulation." },
+          { id: "dsa-5", name: "Two Pointers, Sliding Window & Binary Search on Answer", tag: "Interview Favorite", important: false, description: "Optimize O(n²) subarray/pair searches to O(n) and apply monotonic predicate binary search." },
+          { id: "dsa-6", name: "Disjoint Set Union (DSU) & Minimum Spanning Trees", tag: "Core", important: false, description: "Path compression, union by rank, Kruskal’s and Prim’s algorithms." }
+        ],
+        youtube: [
+          { title: "Data Structures & Algorithms Full Series", channel: "Abdul Bari", badge: "Algorithms & Proofs", url: "https://www.youtube.com/results?search_query=Algorithms+Abdul+Bari" },
+          { title: "Trees, Graphs & Dynamic Programming Patterns", channel: "take U forward", badge: "Problem Solving", url: "https://www.youtube.com/results?search_query=take+U+forward+graphs+DP" }
+        ],
+        books: [
+          { title: "Introduction to Algorithms (CLRS)", author: "Cormen, Leiserson, Rivest & Stein", chapters: "Divide & Conquer, Greedy, DP & Graph Algorithms", url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/" },
+          { title: "Algorithm Design Manual", author: "Steven S. Skiena", chapters: "War Story Heuristics & Graph/Combinatorial Catalog", url: "https://www.google.com/search?q=Algorithm+Design+Manual+Steven+Skiena" }
+        ]
+      },
+      "Thermodynamics": {
+        course: "Mechanical & Chemical Engineering",
+        title: "Thermodynamics",
+        overview: "Build rock-solid intuition for energy transfer, properties of pure substances, entropy generation, and power/refrigeration cycles.",
+        subtopics: [
+          { id: "th-1", name: "Zeroth & First Law for Closed Systems and Control Volumes", tag: "Must-Know", important: true, description: "Steady-flow energy equation (SFEE), work/heat sign conventions, enthalpy, and internal energy." },
+          { id: "th-2", name: "Second Law, Carnot Cycle & Clausius Inequality", tag: "High Weightage", important: true, description: "Thermal efficiency limits, reversible vs. irreversible processes, and heat engines/refrigerators." },
+          { id: "th-3", name: "Entropy, T-ds Relations & Isentropic Efficiency", tag: "Must-Know", important: true, description: "Entropy change of ideal gases and pure substances, turbine/compressor/nozzle efficiencies." },
+          { id: "th-4", name: "Rankine, Brayton & Otto/Diesel Cycles", tag: "Exam Core", important: true, description: "p-v and T-s diagrams, back-work ratio, regeneration/reheat, and air-standard cycle efficiency." },
+          { id: "th-5", name: "Properties of Pure Substances & Steam Tables/Mollier Chart", tag: "Core", important: false, description: "Dryness fraction, saturated liquid/vapor regions, superheated steam interpolation." },
+          { id: "th-6", name: "Thermodynamic Relations & Maxwell Equations", tag: "Core", important: false, description: "Helmholtz & Gibbs functions, Joule-Thomson coefficient, and Clausius-Clapeyron relation." }
+        ],
+        youtube: [
+          { title: "Engineering Thermodynamics Complete Concepts", channel: "MIT OpenCourseWare", badge: "University Lectures", url: "https://www.youtube.com/results?search_query=MIT+OpenCourseWare+Thermodynamics" },
+          { title: "Thermodynamics Laws, Entropy & Power Cycles", channel: "NPTEL", badge: "Structured Course", url: "https://www.youtube.com/results?search_query=NPTEL+Engineering+Thermodynamics" }
+        ],
+        books: [
+          { title: "Thermodynamics: An Engineering Approach", author: "Yunus A. Çengel & Michael A. Boles", chapters: "Ch. 1–9 (Energy, Entropy, Gas & Vapor Cycles)", url: "https://www.google.com/search?q=Thermodynamics+An+Engineering+Approach+Cengel+Boles" },
+          { title: "Fundamentals of Engineering Thermodynamics", author: "Moran, Shapiro, Boettner & Bailey", chapters: "Control Volume Analysis & Availability/Exergy", url: "https://www.google.com/search?q=Fundamentals+of+Engineering+Thermodynamics+Moran+Shapiro" }
+        ]
+      },
+      "Linear Algebra": {
+        course: "Mathematics, ML & Engineering",
+        title: "Linear Algebra",
+        overview: "Connect geometric transformations with matrix algebra, vector spaces, orthogonality, eigenvalues, and singular value decomposition.",
+        subtopics: [
+          { id: "la-1", name: "Systems of Linear Equations, Row Echelon & Rank", tag: "Must-Know", important: true, description: "Gaussian elimination, consistency conditions, nullspace dimension, and rank-nullity theorem." },
+          { id: "la-2", name: "Vector Spaces, Basis, Dimension & Linear Independence", tag: "High Weightage", important: true, description: "Span, column/row/left-null spaces, change of basis, and subspace intersections." },
+          { id: "la-3", name: "Eigenvalues, Eigenvectors & Diagonalization", tag: "Must-Know", important: true, description: "Characteristic polynomial, algebraic vs. geometric multiplicity, and matrix powers/exponentials." },
+          { id: "la-4", name: "Orthogonality, Projections, Gram-Schmidt & Least Squares", tag: "High Weightage", important: true, description: "Inner products, orthonormal bases, QR decomposition, and linear regression projection." },
+          { id: "la-5", name: "Symmetric, Positive Definite Matrices & SVD", tag: "ML Essential", important: false, description: "Spectral theorem, quadratic forms, and singular value decomposition for low-rank approximation." },
+          { id: "la-6", name: "Determinants & Linear Transformations", tag: "Core", important: false, description: "Volume scaling interpretation, cofactor expansion, and invertible matrix equivalence." }
+        ],
+        youtube: [
+          { title: "Essence of Linear Algebra (Visual Intuition)", channel: "3Blue1Brown", badge: "Visual Mastery", url: "https://www.youtube.com/results?search_query=3Blue1Brown+Essence+of+Linear+Algebra" },
+          { title: "MIT 18.06 Linear Algebra Lectures", channel: "MIT OpenCourseWare", badge: "Gilbert Strang", url: "https://www.youtube.com/results?search_query=MIT+18.06+Gilbert+Strang+Linear+Algebra" }
+        ],
+        books: [
+          { title: "Introduction to Linear Algebra (5th Ed.)", author: "Gilbert Strang", chapters: "Four Fundamental Subspaces, Orthogonality & Eigenvalues", url: "https://math.mit.edu/~gs/linearalgebra/" },
+          { title: "Linear Algebra Done Right", author: "Sheldon Axler", chapters: "Vector Spaces, Eigenvalues, Inner Products & Spectral Theorem", url: "https://linear.axler.net/" }
+        ]
+      }
+    };
+
+    function buildGuideForTopic(rawTopic, rawCourse) {
+      const cleanTopic = (rawTopic || "Operating Systems").trim();
+      const cleanCourse = (rawCourse || "").trim();
+      const matchedKey = Object.keys(BUILT_IN_GUIDES).find(
+        (k) => k.toLowerCase() === cleanTopic.toLowerCase()
+      );
+      const quoteObj = STUDY_MOTIVATION_QUOTES[activeQuoteIndex % STUDY_MOTIVATION_QUOTES.length];
+
+      if (matchedKey) {
+        const base = BUILT_IN_GUIDES[matchedKey];
+        const examQuerySuffix = cleanCourse ? `+${encodeURIComponent(cleanCourse)}` : "";
+        return {
+          ...base,
+          course: cleanCourse ? `${base.course} • ${cleanCourse}` : base.course,
+          quote: quoteObj.quote,
+          quoteSub: quoteObj.sub,
+          youtube: base.youtube.map((yt) => ({
+            ...yt,
+            url: `${yt.url}${examQuerySuffix}`
+          }))
+        };
+      }
+
+      const encodedTopic = encodeURIComponent(cleanTopic);
+      const encodedExam = cleanCourse ? `+${encodeURIComponent(cleanCourse)}` : "";
+      const slug = cleanTopic.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 12) || "topic";
+
+      return {
+        course: cleanCourse || "Focused Topic Study Guide",
+        title: cleanTopic,
+        overview: `Structured breakdown of ${cleanTopic}${cleanCourse ? ` tailored for ${cleanCourse}` : ""}, prioritizing high-yield subtopics, problem-solving practice, and reference resources.`,
+        subtopics: [
+          { id: `${slug}-1`, name: `Core Definitions, Axioms & Intuition in ${cleanTopic}`, tag: "Must-Know", important: true, description: `Build clear mental models, key terminology, and foundational rules before diving into derivations.` },
+          { id: `${slug}-2`, name: `Key Theorems, Formulas & Standard Models`, tag: "High Weightage", important: true, description: `Map out essential equations, conditions of validity, and edge cases frequently tested in exams.` },
+          { id: `${slug}-3`, name: `Worked Examples & Step-by-Step Problem Patterns`, tag: "Exam Core", important: true, description: `Solve representative numericals and case problems to recognize recurring patterns quickly.` },
+          { id: `${slug}-4`, name: `Common Pitfalls, Edge Cases & Counterexamples`, tag: "High Weightage", important: true, description: `Review frequent mistakes, subtle assumptions, and tricky boundary conditions.` },
+          { id: `${slug}-5`, name: `Advanced Applications & Synthesis`, tag: "Core", important: false, description: `Connect ${cleanTopic} to adjacent topics and real-world or multi-step analytical problems.` },
+          { id: `${slug}-6`, name: `Rapid Revision Summary & Past Question Drill`, tag: "Revision", important: false, description: `Condense into a one-page formula/concept sheet and time yourself on past questions.` }
+        ],
+        youtube: [
+          {
+            title: `${cleanTopic} Full Lecture & Concept Explanation`,
+            channel: "YouTube Curated Search",
+            badge: cleanCourse || "Full Lecture",
+            url: `https://www.youtube.com/results?search_query=${encodedTopic}+lecture${encodedExam}`
+          },
+          {
+            title: `${cleanTopic} Solved Problems & Exam Practice`,
+            channel: "YouTube Problem Sets",
+            badge: cleanCourse ? `${cleanCourse} Prep` : "Practice",
+            url: `https://www.youtube.com/results?search_query=${encodedTopic}+solved+problems${encodedExam}`
+          }
+        ],
+        books: [
+          {
+            title: `${cleanTopic} — Standard Reference & Textbook Guide`,
+            author: "Core Academic & Reference Texts",
+            chapters: `Foundational chapters & solved exercises on ${cleanTopic}`,
+            url: `https://www.google.com/search?q=${encodedTopic}+textbook+reference+book`
+          },
+          {
+            title: `Problem Solving & Practice Workbook: ${cleanTopic}`,
+            author: "Exam & Concept Practice Series",
+            chapters: "Topic-wise exercises, proofs & self-assessment problems",
+            url: `https://www.google.com/search?q=${encodedTopic}+practice+problems+book`
+          }
+        ],
+        quote: quoteObj.quote,
+        quoteSub: quoteObj.sub
+      };
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE
+    // =========================================================================
+    let currentSlide = 0;
+    let activeTopicText = "Operating Systems";
+    let activeCourseText = "";
+    let activeQuoteIndex = 0;
+    let currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+    let showImportantOnly = false;
+    let checkedSubtopicIds = new Set();
+    let wasAllSubtopicsComplete = false;
+    let celebrationDismissedForTopic = "";
+
+    let selectedDays = new Set(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]);
+    let slotsPerDay = 4;
+    let repeatMode = "cycle";
+    let customSlotTimings = DEFAULT_SLOTS.map((s) => ({ ...s }));
+    let customSubjects = [
+      { id: "sub-init-1", name: "Operating Systems", topics: ["CPU Scheduling", "Deadlocks", "Paging"] },
+      { id: "sub-init-2", name: "Data Structures & Algorithms", topics: ["Graphs", "Dynamic Programming", "Heaps"] }
+    ];
+    let timetableGrid = [];
+    let completedCells = new Set();
+
+    let todayGoalText = "";
+    let todayGoalCompleted = false;
+    let pomoSessionsCompleted = 0;
+
+    function flashSaveStatus() {
+      const el = document.getElementById("saveStatus");
+      if (!el) return;
+      el.classList.remove("text-amber-300");
+      el.classList.add("text-emerald-300");
+      setTimeout(() => {
+        el.classList.remove("text-emerald-300");
+        el.classList.add("text-amber-300");
+      }, 600);
+    }
+
+    function saveAppState() {
+      try {
+        const payload = {
+          currentSlide,
+          activeTopicText,
+          activeCourseText,
+          activeQuoteIndex,
+          showImportantOnly,
+          checkedSubtopicIds: Array.from(checkedSubtopicIds),
+          selectedDays: Array.from(selectedDays),
+          slotsPerDay,
+          repeatMode,
+          customSlotTimings,
+          customSubjects,
+          timetableGrid,
+          completedCells: Array.from(completedCells),
+          todayGoalText,
+          todayGoalCompleted,
+          pomoSessionsCompleted
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        flashSaveStatus();
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+
+        if (typeof data.currentSlide === "number") currentSlide = data.currentSlide;
+        if (typeof data.activeTopicText === "string" && data.activeTopicText.trim()) {
+          activeTopicText = data.activeTopicText.trim();
+        }
+        if (typeof data.activeCourseText === "string") {
+          activeCourseText = data.activeCourseText;
+        }
+        if (typeof data.activeQuoteIndex === "number") {
+          activeQuoteIndex = data.activeQuoteIndex;
+        }
+        currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+
+        if (typeof data.showImportantOnly === "boolean") showImportantOnly = data.showImportantOnly;
+        if (Array.isArray(data.checkedSubtopicIds)) {
+          checkedSubtopicIds = new Set(data.checkedSubtopicIds);
+        }
+        if (Array.isArray(data.selectedDays) && data.selectedDays.length) {
+          selectedDays = new Set(data.selectedDays);
+        }
+        if (typeof data.slotsPerDay === "number" && data.slotsPerDay >= 2 && data.slotsPerDay <= 6) {
+          slotsPerDay = data.slotsPerDay;
+        }
+        if (data.repeatMode === "cycle" || data.repeatMode === "single") {
+          repeatMode = data.repeatMode;
+        }
+        if (Array.isArray(data.customSlotTimings) && data.customSlotTimings.length === DEFAULT_SLOTS.length) {
+          customSlotTimings = data.customSlotTimings;
+        }
+        if (Array.isArray(data.customSubjects)) {
+          customSubjects = data.customSubjects;
+        }
+        if (Array.isArray(data.timetableGrid)) {
+          timetableGrid = data.timetableGrid;
+        }
+        if (Array.isArray(data.completedCells)) {
+          completedCells = new Set(data.completedCells);
+        }
+        if (typeof data.todayGoalText === "string") todayGoalText = data.todayGoalText;
+        if (typeof data.todayGoalCompleted === "boolean") todayGoalCompleted = data.todayGoalCompleted;
+        if (typeof data.pomoSessionsCompleted === "number") pomoSessionsCompleted = data.pomoSessionsCompleted;
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 3. SLIDE NAVIGATION (PAGE 1 <-> PAGE 2 <-> PAGE 3)
+    // =========================================================================
+    const slidesTrack = document.getElementById("slidesTrack");
+    const tabBtn0 = document.getElementById("tabBtn0");
+    const tabBtn1 = document.getElementById("tabBtn1");
+    const tabBtn2 = document.getElementById("tabBtn2");
+
+    function goToSlide(index, shouldSave = true) {
+      currentSlide = index === 2 ? 2 : index === 1 ? 1 : 0;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 33.333333}%)`;
+
+      const activeTabCls = "px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-amber-400 text-stone-950 shadow-sm";
+      const inactiveTabCls = "px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer text-stone-300 hover:text-white";
+
+      if (tabBtn0) tabBtn0.className = currentSlide === 0 ? activeTabCls : inactiveTabCls;
+      if (tabBtn1) tabBtn1.className = currentSlide === 1 ? activeTabCls : inactiveTabCls;
+      if (tabBtn2) tabBtn2.className = currentSlide === 2 ? activeTabCls : inactiveTabCls;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(refreshScrollFadeTargets, 60);
+      if (shouldSave) saveAppState();
+    }
+
+    tabBtn0?.addEventListener("click", () => goToSlide(0));
+    tabBtn1?.addEventListener("click", () => goToSlide(1));
+    tabBtn2?.addEventListener("click", () => goToSlide(2));
+    document.getElementById("goToTimetableBtn")?.addEventListener("click", () => goToSlide(1));
+    document.getElementById("backToGuideBtn")?.addEventListener("click", () => goToSlide(0));
+    document.getElementById("pomoBackToGuideBtn")?.addEventListener("click", () => goToSlide(0));
+    document.getElementById("pomoGoToTimetableBtn")?.addEventListener("click", () => goToSlide(1));
+
+    // =========================================================================
+    // 3B. CLASS 1 TO GRADUATION & BOOKS EXPLORER
+    // =========================================================================
+    const CLASS_DEGREE_COLUMNS = [
+      {
+        columnTitle: "Class 1 – 8 (Foundation)",
+        accent: "text-teal-300",
+        levels: [
+          {
+            id: "cls-1-5",
+            label: "Class 1 – 5",
+            tag: "Primary",
+            subjects: ["Mathematics", "Environmental Studies", "English Grammar", "Mental Math"],
+            books: [
+              {
+                subject: "Mathematics",
+                title: "Primary Mathematics Practice & Concepts",
+                author: "Foundational Elementary Series",
+                coverBadge: "CLS 1–5",
+                coverGradient: "from-teal-700 to-emerald-950",
+                url: "https://www.google.com/search?q=Class+1+to+5+Mathematics+textbook+concepts"
+              },
+              {
+                subject: "Environmental Studies",
+                title: "Exploring Nature & Everyday Science",
+                author: "Junior Discovery Press",
+                coverBadge: "EVS",
+                coverGradient: "from-amber-700 to-stone-900",
+                url: "https://www.google.com/search?q=Class+1+to+5+EVS+science+book"
+              },
+              {
+                subject: "English Grammar",
+                title: "Reading Comprehension & Grammar Builder",
+                author: "Language Foundations",
+                coverBadge: "ENGLISH",
+                coverGradient: "from-indigo-700 to-slate-900",
+                url: "https://www.google.com/search?q=Class+1+to+5+English+grammar+book"
+              }
+            ]
+          },
+          {
+            id: "cls-6-8",
+            label: "Class 6 – 8",
+            tag: "Middle School",
+            subjects: ["Algebra & Geometry", "Science (Phy/Chem/Bio)", "History & Civics", "Geography"],
+            books: [
+              {
+                subject: "Mathematics",
+                title: "Middle School Algebra, Ratios & Geometry",
+                author: "Secondary Math Studio",
+                coverBadge: "CLS 6–8",
+                coverGradient: "from-cyan-700 to-slate-950",
+                url: "https://www.google.com/search?q=Class+6+to+8+Mathematics+algebra+geometry+book"
+              },
+              {
+                subject: "Science",
+                title: "Integrated Science: Matter, Motion & Life",
+                author: "Junior Science Lab",
+                coverBadge: "SCIENCE",
+                coverGradient: "from-emerald-700 to-stone-950",
+                url: "https://www.google.com/search?q=Class+6+to+8+Science+textbook"
+              },
+              {
+                subject: "Social Studies",
+                title: "World History, Civics & Earth Systems",
+                author: "Humanities Press",
+                coverBadge: "SOCIAL",
+                coverGradient: "from-amber-700 to-orange-950",
+                url: "https://www.google.com/search?q=Class+6+to+8+History+Geography+Civics+book"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        columnTitle: "Class 9 – 12 (Board & Entrance)",
+        accent: "text-amber-300",
+        levels: [
+          {
+            id: "cls-9-10",
+            label: "Class 9 – 10",
+            tag: "Secondary",
+            subjects: ["Quadratic & Trigonometry", "Physics & Chemistry", "Biology & Heredity", "Social Science"],
+            books: [
+              {
+                subject: "Mathematics",
+                title: "Secondary Trigonometry, Coordinate & Quadratic Math",
+                author: "Board & Olympiad Guide",
+                coverBadge: "CLS 9–10",
+                coverGradient: "from-blue-800 to-slate-950",
+                url: "https://www.google.com/search?q=Class+9+10+Mathematics+trigonometry+quadratic+book"
+              },
+              {
+                subject: "Physics & Chemistry",
+                title: "Laws of Motion, Electricity & Chemical Reactions",
+                author: "Core Sciences Series",
+                coverBadge: "PHY/CHEM",
+                coverGradient: "from-rose-800 to-stone-950",
+                url: "https://www.google.com/search?q=Class+9+10+Physics+Chemistry+book"
+              },
+              {
+                subject: "Biology",
+                title: "Cell Biology, Life Processes & Genetics",
+                author: "Life Sciences Press",
+                coverBadge: "BIOLOGY",
+                coverGradient: "from-green-800 to-stone-950",
+                url: "https://www.google.com/search?q=Class+9+10+Biology+life+processes+book"
+              }
+            ]
+          },
+          {
+            id: "cls-11-12-pcm",
+            label: "Class 11 – 12 (PCM / JEE)",
+            tag: "Science & Math",
+            subjects: ["Calculus & Vectors", "Mechanics & Electrodynamics", "Organic & Physical Chem", "Computer Science"],
+            books: [
+              {
+                subject: "Calculus & Math",
+                title: "Differential & Integral Calculus with Problem Sets",
+                author: "Senior Secondary Math",
+                coverBadge: "PCM MATH",
+                coverGradient: "from-amber-700 to-stone-950",
+                url: "https://www.google.com/search?q=Class+11+12+Calculus+Vectors+Mathematics+book"
+              },
+              {
+                subject: "Physics",
+                title: "Concepts of Physics: Mechanics, Waves & Electromagnetism",
+                author: "Physics Reference Series",
+                coverBadge: "PHYSICS",
+                coverGradient: "from-indigo-800 to-slate-950",
+                url: "https://www.google.com/search?q=Class+11+12+Physics+mechanics+electromagnetism+book"
+              },
+              {
+                subject: "Chemistry",
+                title: "Physical, Inorganic & Organic Chemistry Principles",
+                author: "Chemical Sciences Guide",
+                coverBadge: "CHEM",
+                coverGradient: "from-purple-800 to-stone-950",
+                url: "https://www.google.com/search?q=Class+11+12+Organic+Physical+Chemistry+book"
+              }
+            ]
+          },
+          {
+            id: "cls-11-12-pcb-com",
+            label: "Class 11 – 12 (PCB / Commerce / Arts)",
+            tag: "All Streams",
+            subjects: ["Human Physiology & Genetics", "Accountancy & Economics", "Business Studies", "Political Science & History"],
+            books: [
+              {
+                subject: "Biology (PCB)",
+                title: "Genetics, Evolution & Human Physiology",
+                author: "Bio-Medical Foundations",
+                coverBadge: "PCB BIO",
+                coverGradient: "from-emerald-800 to-stone-950",
+                url: "https://www.google.com/search?q=Class+11+12+Biology+genetics+physiology+book"
+              },
+              {
+                subject: "Accountancy & Econ",
+                title: "Financial Accounting & Macroeconomics",
+                author: "Commerce & Finance Press",
+                coverBadge: "COMMERCE",
+                coverGradient: "from-cyan-800 to-slate-950",
+                url: "https://www.google.com/search?q=Class+11+12+Accountancy+Macroeconomics+book"
+              },
+              {
+                subject: "Humanities",
+                title: "Modern World History & Constitutional Politics",
+                author: "Arts & Liberal Studies",
+                coverBadge: "ARTS",
+                coverGradient: "from-orange-800 to-stone-950",
+                url: "https://www.google.com/search?q=Class+11+12+Political+Science+History+book"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        columnTitle: "B.Tech, BCA & B.Sc Degrees",
+        accent: "text-sky-300",
+        levels: [
+          {
+            id: "deg-btech-cse",
+            label: "B.Tech (CSE / IT / AI)",
+            tag: "Engineering",
+            subjects: ["Operating Systems", "Data Structures & Algorithms", "Database Management", "Machine Learning"],
+            books: [
+              {
+                subject: "Operating Systems",
+                title: "Operating System Concepts & Concurrency",
+                author: "Silberschatz / Arpaci-Dusseau",
+                coverBadge: "B.TECH OS",
+                coverGradient: "from-slate-700 to-slate-950",
+                url: "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+              },
+              {
+                subject: "Algorithms",
+                title: "Introduction to Algorithms & Graph Theory",
+                author: "CLRS & Skiena",
+                coverBadge: "B.TECH DSA",
+                coverGradient: "from-indigo-700 to-slate-950",
+                url: "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/"
+              },
+              {
+                subject: "Machine Learning",
+                title: "Mathematics for Machine Learning & Statistical Models",
+                author: "AI & Data Science Series",
+                coverBadge: "B.TECH ML",
+                coverGradient: "from-amber-700 to-stone-950",
+                url: "https://www.google.com/search?q=Machine+Learning+textbook+foundations"
+              }
+            ]
+          },
+          {
+            id: "deg-btech-core",
+            label: "B.Tech (Mech / ECE / Civil)",
+            tag: "Core Engg",
+            subjects: ["Thermodynamics", "Digital Electronics", "Signals & Systems", "Strength of Materials"],
+            books: [
+              {
+                subject: "Thermodynamics",
+                title: "Thermodynamics: An Engineering Approach",
+                author: "Çengel & Boles",
+                coverBadge: "MECH",
+                coverGradient: "from-amber-800 to-stone-950",
+                url: "https://www.google.com/search?q=Thermodynamics+An+Engineering+Approach+Cengel+Boles"
+              },
+              {
+                subject: "Digital Electronics",
+                title: "Digital Design & Computer Architecture",
+                author: "Harris & Harris",
+                coverBadge: "ECE",
+                coverGradient: "from-purple-800 to-slate-950",
+                url: "https://www.google.com/search?q=Digital+Design+Computer+Architecture+book"
+              },
+              {
+                subject: "Mechanics of Solids",
+                title: "Mechanics of Materials & Structural Analysis",
+                author: "Beer & Johnston",
+                coverBadge: "CIVIL/MECH",
+                coverGradient: "from-teal-800 to-slate-950",
+                url: "https://www.google.com/search?q=Mechanics+of+Materials+Beer+Johnston+book"
+              }
+            ]
+          },
+          {
+            id: "deg-bca-bsc",
+            label: "BCA & B.Sc (Hons / General)",
+            tag: "Science & IT",
+            subjects: ["Linear Algebra", "Object-Oriented Programming", "Probability & Statistics", "Computer Networks"],
+            books: [
+              {
+                subject: "Linear Algebra",
+                title: "Introduction to Linear Algebra & Vector Spaces",
+                author: "Gilbert Strang",
+                coverBadge: "B.SC MATH",
+                coverGradient: "from-emerald-800 to-stone-950",
+                url: "https://math.mit.edu/~gs/linearalgebra/"
+              },
+              {
+                subject: "Computer Networks",
+                title: "Computer Networking: A Top-Down Approach",
+                author: "Kurose & Ross",
+                coverBadge: "BCA NET",
+                coverGradient: "from-cyan-800 to-slate-950",
+                url: "https://www.google.com/search?q=Computer+Networking+Top+Down+Approach+Kurose+Ross"
+              },
+              {
+                subject: "Probability & Stats",
+                title: "A First Course in Probability & Inference",
+                author: "Sheldon Ross",
+                coverBadge: "B.SC STATS",
+                coverGradient: "from-blue-800 to-slate-950",
+                url: "https://www.google.com/search?q=First+Course+in+Probability+Sheldon+Ross+book"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        columnTitle: "Graduation, Law, Med & PG",
+        accent: "text-rose-300",
+        levels: [
+          {
+            id: "deg-bcom-bba-mba",
+            label: "B.Com, BBA & MBA",
+            tag: "Commerce & Mgmt",
+            subjects: ["Financial Accounting", "Corporate Finance", "Marketing Strategy", "Operations Management"],
+            books: [
+              {
+                subject: "Corporate Finance",
+                title: "Principles of Corporate Finance & Valuation",
+                author: "Brealey, Myers & Allen",
+                coverBadge: "BBA/MBA",
+                coverGradient: "from-amber-700 to-stone-950",
+                url: "https://www.google.com/search?q=Principles+of+Corporate+Finance+Brealey+Myers+book"
+              },
+              {
+                subject: "Financial Accounting",
+                title: "Financial & Managerial Accounting Essentials",
+                author: "Horngren & Sundem",
+                coverBadge: "B.COM",
+                coverGradient: "from-teal-800 to-slate-950",
+                url: "https://www.google.com/search?q=Financial+and+Managerial+Accounting+Horngren+book"
+              },
+              {
+                subject: "Marketing",
+                title: "Marketing Management: Analysis, Planning & Control",
+                author: "Kotler & Keller",
+                coverBadge: "MGMT",
+                coverGradient: "from-rose-800 to-slate-950",
+                url: "https://www.google.com/search?q=Marketing+Management+Kotler+Keller+book"
+              }
+            ]
+          },
+          {
+            id: "deg-ba-llb",
+            label: "B.A. (Hons) & LL.B. (Law)",
+            tag: "Arts & Law",
+            subjects: ["Constitutional Law", "Contract & Tort Law", "Economic Theory", "International Relations"],
+            books: [
+              {
+                subject: "Constitutional Law",
+                title: "Constitutional Law & Judicial Review",
+                author: "Public Law Series",
+                coverBadge: "LL.B.",
+                coverGradient: "from-stone-700 to-stone-950",
+                url: "https://www.google.com/search?q=Constitutional+Law+textbook+principles"
+              },
+              {
+                subject: "Economics",
+                title: "Microeconomic & Macroeconomic Theory",
+                author: "Hal Varian / Mankiw",
+                coverBadge: "B.A. ECON",
+                coverGradient: "from-indigo-800 to-slate-950",
+                url: "https://www.google.com/search?q=Principles+of+Microeconomics+Macroeconomics+textbook"
+              },
+              {
+                subject: "Contract Law",
+                title: "Law of Contract & Commercial Obligations",
+                author: "Civil Jurisprudence Press",
+                coverBadge: "LAW",
+                coverGradient: "from-amber-800 to-stone-950",
+                url: "https://www.google.com/search?q=Law+of+Contract+textbook+cases+principles"
+              }
+            ]
+          },
+          {
+            id: "deg-mbbs-pg",
+            label: "MBBS, M.Sc & M.Tech (PG)",
+            tag: "Medical & PG",
+            subjects: ["Anatomy & Physiology", "Pharmacology & Pathology", "Advanced Algorithms", "Research Methodology"],
+            books: [
+              {
+                subject: "Physiology",
+                title: "Textbook of Medical Physiology & Systems",
+                author: "Guyton & Hall",
+                coverBadge: "MBBS",
+                coverGradient: "from-rose-800 to-stone-950",
+                url: "https://www.google.com/search?q=Textbook+of+Medical+Physiology+Guyton+Hall"
+              },
+              {
+                subject: "Pharmacology",
+                title: "Basic & Clinical Pharmacology Reference",
+                author: "Katzung & Trevor",
+                coverBadge: "CLINICAL",
+                coverGradient: "from-teal-800 to-slate-950",
+                url: "https://www.google.com/search?q=Basic+and+Clinical+Pharmacology+Katzung+book"
+              },
+              {
+                subject: "M.Tech / M.Sc",
+                title: "Advanced Graduate Theory & Research Methods",
+                author: "Graduate Monographs",
+                coverBadge: "PG / M.TECH",
+                coverGradient: "from-purple-800 to-stone-950",
+                url: "https://www.google.com/search?q=Graduate+research+methodology+advanced+textbook"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let popoverHideTimer = null;
+    let popoverPinnedOpen = false;
+    let activeExplorerLevel = CLASS_DEGREE_COLUMNS[2].levels[0];
+    let activeExplorerSubject = activeExplorerLevel.subjects[0];
+
+    function openClassBookPopover(focusFilter = false, pinOpen = false) {
+      clearTimeout(popoverHideTimer);
+      if (pinOpen) popoverPinnedOpen = true;
+      const pop = document.getElementById("classBookSearchPopover");
+      if (!pop) return;
+      renderClassDegreeExplorer();
+      pop.classList.remove("hidden");
+      if (focusFilter) {
+        setTimeout(() => {
+          document.getElementById("popoverLevelFilterInput")?.focus();
+        }, 30);
+      }
+    }
+
+    function scheduleCloseClassBookPopover() {
+      if (popoverPinnedOpen) return;
+      clearTimeout(popoverHideTimer);
+      popoverHideTimer = setTimeout(() => {
+        const pop = document.getElementById("classBookSearchPopover");
+        const filterInput = document.getElementById("popoverLevelFilterInput");
+        if (pop && document.activeElement !== filterInput) {
+          pop.classList.add("hidden");
+        }
+      }, 240);
+    }
+
+    function renderClassDegreeExplorer() {
+      const grid = document.getElementById("classDegreeColumnsGrid");
+      const filterTerm = (document.getElementById("popoverLevelFilterInput")?.value || "").trim().toLowerCase();
+      if (!grid) return;
+
+      grid.innerHTML = CLASS_DEGREE_COLUMNS.map((col) => {
+        const filteredLevels = col.levels.filter((lvl) => {
+          if (!filterTerm) return true;
+          return (
+            lvl.label.toLowerCase().includes(filterTerm) ||
+            lvl.tag.toLowerCase().includes(filterTerm) ||
+            lvl.subjects.some((s) => s.toLowerCase().includes(filterTerm)) ||
+            lvl.books.some((b) => b.title.toLowerCase().includes(filterTerm) || b.author.toLowerCase().includes(filterTerm))
+          );
+        });
+
+        return `
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider ${col.accent} px-1 truncate">${col.columnTitle}</div>
+            ${
+              filteredLevels.length
+                ? filteredLevels
+                    .map((lvl) => {
+                      const isSelected = activeExplorerLevel && activeExplorerLevel.id === lvl.id;
+                      return `
+                        <button
+                          type="button"
+                          data-select-level="${lvl.id}"
+                          class="level-col-card w-full text-left p-2 rounded-xl cursor-pointer ${
+                            isSelected ? "border-amber-400 bg-amber-400/15 ring-1 ring-amber-400/60" : ""
+                          }"
+                        >
+                          <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold text-white truncate">${lvl.label}</span>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 shrink-0">${lvl.tag}</span>
+                          </div>
+                          <div class="text-[10px] text-stone-400 mt-0.5 line-clamp-1">
+                            ${lvl.subjects.join(" • ")}
+                          </div>
+                        </button>
+                      `;
+                    })
+                    .join("")
+                : `<div class="text-[10px] text-stone-500 italic px-2 py-1.5">No matching levels</div>`
+            }
+          </div>
+        `;
+      }).join("");
+
+      renderSelectedLevelBooks();
+    }
+
+    function renderSelectedLevelBooks() {
+      if (!activeExplorerLevel) return;
+      const levelLabelEl = document.getElementById("selectedLevelLabel");
+      const subtitleEl = document.getElementById("levelBooksSubtitle");
+      const chipsEl = document.getElementById("levelSubjectsChips");
+      const booksGridEl = document.getElementById("levelBooksGrid");
+
+      if (levelLabelEl) levelLabelEl.textContent = `${activeExplorerLevel.label}`;
+      if (subtitleEl) {
+        subtitleEl.textContent = activeExplorerSubject
+          ? `Showing books for "${activeExplorerSubject}" in ${activeExplorerLevel.label} — click a book to open or load guide.`
+          : `Subjects & cool book covers for ${activeExplorerLevel.label} — click any subject or book.`;
+      }
+
+      if (chipsEl) {
+        chipsEl.innerHTML = activeExplorerLevel.subjects
+          .map((subj) => {
+            const isPicked = activeExplorerSubject === subj;
+            return `
+              <button
+                type="button"
+                data-pick-level-subject="${subj}"
+                class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border transition cursor-pointer ${
+                  isPicked
+                    ? "bg-amber-400 text-stone-950 border-amber-300 shadow-sm"
+                    : "bg-white/5 text-stone-300 border-white/10 hover:border-amber-300/50 hover:text-amber-200"
+                }"
+              >
+                ${subj}
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      if (booksGridEl) {
+        const subjLower = (activeExplorerSubject || "").toLowerCase();
+        const keywords = subjLower
+          .replace(/[^a-z0-9\s]/g, " ")
+          .split(/\s+/)
+          .filter((w) => w.length > 2 && !["and", "the", "for", "with"].includes(w));
+
+        const matchedBooks = activeExplorerLevel.books.filter((bk) => {
+          if (!keywords.length) return true;
+          const haystack = `${bk.subject} ${bk.title} ${bk.coverBadge}`.toLowerCase();
+          return keywords.some((kw) => haystack.includes(kw));
+        });
+
+        const displayedBooks = matchedBooks.length
+          ? [
+              ...matchedBooks,
+              ...activeExplorerLevel.books.filter((b) => !matchedBooks.includes(b))
+            ]
+          : activeExplorerLevel.books;
+
+        booksGridEl.innerHTML = displayedBooks
+          .map((bk) => {
+            const isHighlighted = matchedBooks.some(
+              (m) => m.title === bk.title && m.subject === bk.subject
+            );
+            return `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl border transition group ${
+              isHighlighted && activeExplorerSubject
+                ? "bg-amber-400/12 border-amber-400/70 ring-1 ring-amber-400/50"
+                : "bg-white/[0.04] hover:bg-amber-400/[0.08] border-white/10 hover:border-amber-400/55"
+            }">
+              <a
+                href="${bk.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-2.5 min-w-0 flex-1"
+              >
+                <div class="book-cover-art w-11 h-16 rounded-lg bg-gradient-to-br ${bk.coverGradient} p-1.5 flex flex-col justify-between shrink-0 border border-white/20">
+                  <span class="text-[7px] font-extrabold uppercase tracking-wider text-white bg-black/40 px-1 py-0.5 rounded w-fit">
+                    ${bk.coverBadge}
+                  </span>
+                  <span class="text-[8px] font-bold text-white leading-tight line-clamp-2">
+                    ${bk.subject}
+                  </span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-[11px] font-bold text-white group-hover:text-amber-300 transition line-clamp-2 leading-snug">
+                    ${bk.title}
+                  </div>
+                  <div class="text-[10px] text-stone-400 mt-0.5 truncate">${bk.author}</div>
+                  <div class="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300 mt-1">
+                    <span>Open Book</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
+                  </div>
+                </div>
+              </a>
+              <button
+                type="button"
+                data-load-book-subject="${activeExplorerSubject || bk.subject}"
+                title="Load guide for ${activeExplorerSubject || bk.subject}"
+                class="px-2 py-1 rounded-lg bg-white/10 hover:bg-amber-400 text-stone-200 hover:text-stone-950 text-[10px] font-bold transition cursor-pointer shrink-0"
+              >
+                Guide
+              </button>
+            </div>
+          `;
+          })
+          .join("");
+      }
+    }
+
+    function findLevelById(levelId) {
+      for (const col of CLASS_DEGREE_COLUMNS) {
+        const found = col.levels.find((l) => l.id === levelId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    const quickSearchWrapEl = document.getElementById("quickSearchExplorerWrap");
+    const navSearchTriggerEl = document.getElementById("navSearchTrigger");
+    const slashShortcutHintEl = document.getElementById("slashShortcutHint");
+
+    if (quickSearchWrapEl && navSearchTriggerEl) {
+      navSearchTriggerEl.addEventListener("mouseenter", () => openClassBookPopover(false, false));
+      quickSearchWrapEl.addEventListener("mouseenter", () => openClassBookPopover(false, popoverPinnedOpen));
+      quickSearchWrapEl.addEventListener("mouseleave", scheduleCloseClassBookPopover);
+
+      navSearchTriggerEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const pop = document.getElementById("classBookSearchPopover");
+        if (pop && !pop.classList.contains("hidden") && popoverPinnedOpen) {
+          popoverPinnedOpen = false;
+          pop.classList.add("hidden");
+        } else {
+          openClassBookPopover(true, true);
+        }
+      });
+    }
+
+    if (slashShortcutHintEl) {
+      slashShortcutHintEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (currentSlide !== 0) goToSlide(0);
+        openClassBookPopover(true, true);
+      });
+    }
+
+    document.getElementById("closePopoverBtn")?.addEventListener("click", () => {
+      popoverPinnedOpen = false;
+      document.getElementById("classBookSearchPopover")?.classList.add("hidden");
+    });
+
+    document.getElementById("popoverLevelFilterInput")?.addEventListener("input", renderClassDegreeExplorer);
+
+    document.getElementById("classDegreeColumnsGrid")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const btn = e.target.closest("[data-select-level]");
+      if (!btn) return;
+      const lvl = findLevelById(btn.dataset.selectLevel);
+      if (!lvl) return;
+      popoverPinnedOpen = true;
+      activeExplorerLevel = lvl;
+      activeExplorerSubject = lvl.subjects[0] || "";
+      renderClassDegreeExplorer();
+      openClassBookPopover(false, true);
+    });
+
+    document.getElementById("levelSubjectsChips")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const chip = e.target.closest("[data-pick-level-subject]");
+      if (!chip) return;
+      popoverPinnedOpen = true;
+      const clickedSubj = chip.dataset.pickLevelSubject;
+      activeExplorerSubject = activeExplorerSubject === clickedSubj ? "" : clickedSubj;
+      renderSelectedLevelBooks();
+      openClassBookPopover(false, true);
+    });
+
+    document.getElementById("levelBooksGrid")?.addEventListener("click", (e) => {
+      const loadBtn = e.target.closest("[data-load-book-subject]");
+      if (!loadBtn || !activeExplorerLevel) return;
+      e.stopPropagation();
+      const chosenTopic = loadBtn.dataset.loadBookSubject || activeExplorerLevel.subjects[0] || activeExplorerLevel.label;
+      popoverPinnedOpen = false;
+      goToSlide(0);
+      activeTopicText = chosenTopic;
+      activeCourseText = activeExplorerLevel.label;
+      document.getElementById("topicInput").value = activeTopicText;
+      document.getElementById("courseInput").value = activeCourseText;
+      if (ytExamTagEl) ytExamTagEl.classList.remove("hidden");
+      currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+      renderGuide();
+      saveAppState();
+      triggerOrbitSpin();
+      document.getElementById("classBookSearchPopover")?.classList.add("hidden");
+      setTimeout(() => {
+        document.getElementById("studyGuideSection")?.scrollIntoView({ behavior: "smooth" });
+      }, 300);
+    });
+
+    document.getElementById("applyLevelToGuideBtn")?.addEventListener("click", () => {
+      if (!activeExplorerLevel) return;
+      popoverPinnedOpen = false;
+      goToSlide(0);
+      activeTopicText = activeExplorerSubject || activeExplorerLevel.subjects[0] || activeExplorerLevel.label;
+      activeCourseText = activeExplorerLevel.label;
+      document.getElementById("topicInput").value = activeTopicText;
+      document.getElementById("courseInput").value = activeCourseText;
+      if (ytExamTagEl) ytExamTagEl.classList.remove("hidden");
+      currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+      renderGuide();
+      saveAppState();
+      triggerOrbitSpin();
+      document.getElementById("classBookSearchPopover")?.classList.add("hidden");
+      setTimeout(() => {
+        document.getElementById("studyGuideSection")?.scrollIntoView({ behavior: "smooth" });
+      }, 350);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#quickSearchExplorerWrap") && !e.target.closest("#slashShortcutHint")) {
+        popoverPinnedOpen = false;
+        document.getElementById("classBookSearchPopover")?.classList.add("hidden");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        popoverPinnedOpen = false;
+        document.getElementById("classBookSearchPopover")?.classList.add("hidden");
+      }
+    });
+
+    // Press "/" anywhere (outside inputs) to open Class & Book Search
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "/") {
+        e.preventDefault();
+        if (currentSlide !== 0) goToSlide(0);
+        openClassBookPopover(true, true);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight") goToSlide(Math.min(2, currentSlide + 1));
+      if (e.key === "ArrowLeft") goToSlide(Math.max(0, currentSlide - 1));
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchStartY = 0;
+    slidesTrack.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    slidesTrack.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentSlide < 2) goToSlide(currentSlide + 1);
+        if (dx > 0 && currentSlide > 0) goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // 4. PAGE 1 RENDERING & INTERACTIONS (TOPIC GUIDE + INTERACTIVE ORBIT)
+    // =========================================================================
+    const ORBIT_POSTERS = [
+      { topic: "Operating Systems", tag: "CS Core", sub: "6 Subtopics • Must-Know", gradient: "from-slate-800 to-slate-950", accent: "text-teal-300", tilt: -6, delay: 0 },
+      { topic: "Thermodynamics", tag: "Mech", sub: "Carnot & Power Cycles", gradient: "from-amber-900/90 to-stone-950", accent: "text-amber-300", tilt: 5, delay: 1.1 },
+      { topic: "Data Structures & Algorithms", tag: "Coding", sub: "Trees, Graphs & DP", gradient: "from-indigo-900 to-slate-950", accent: "text-indigo-300", tilt: 6, delay: 0.6 },
+      { topic: "Linear Algebra", tag: "Maths", sub: "Eigenvalues & SVD", gradient: "from-emerald-900/90 to-stone-950", accent: "text-emerald-300", tilt: -4, delay: 1.8 },
+      { topic: "Computer Networks", tag: "Systems", sub: "OSI, TCP/IP & Routing", gradient: "from-rose-950 to-stone-950", accent: "text-rose-300", tilt: 4, delay: 2.2 },
+      { topic: "Database Management", tag: "DBMS", sub: "SQL, ACID & Indexing", gradient: "from-cyan-950 to-slate-950", accent: "text-cyan-300", tilt: -5, delay: 0.9 },
+      { topic: "Digital Electronics", tag: "ECE", sub: "Logic Gates & Flip-Flops", gradient: "from-purple-950 to-stone-950", accent: "text-purple-300", tilt: 5, delay: 1.5 },
+      { topic: "Machine Learning", tag: "AI / DS", sub: "Regression & Neural Nets", gradient: "from-orange-950 to-stone-950", accent: "text-orange-300", tilt: -4, delay: 2.6 }
+    ];
+
+    let orbitAngleDeg = 0;
+    let orbitVelocity = 0.045;
+    let orbitPaused = false;
+    let isDraggingOrbit = false;
+    let dragLastX = 0;
+    let orbitNodes = [];
+
+    function initOrbitalPosters() {
+      const stage = document.getElementById("orbitCardsStage");
+      if (!stage) return;
+      stage.innerHTML = ORBIT_POSTERS.map(
+        (item, idx) => `
+          <div class="orbit-card-node" data-orbit-idx="${idx}">
+            <button
+              type="button"
+              data-chip="${item.topic}"
+              style="--tilt: ${item.tilt}deg; animation-delay: ${item.delay}s;"
+              class="floating-poster flex flex-col justify-between text-left w-28 h-36 rounded-xl p-3 bg-gradient-to-br ${item.gradient} border border-white/15 cursor-pointer"
+            >
+              <span class="text-[10px] font-bold uppercase tracking-wider ${item.accent}">${item.tag}</span>
+              <div>
+                <div class="font-extrabold text-xs text-white leading-tight">${item.topic}</div>
+                <div class="text-[10px] text-stone-300/80 mt-0.5">${item.sub}</div>
+              </div>
+            </button>
+          </div>`
+      ).join("");
+      orbitNodes = Array.from(stage.querySelectorAll(".orbit-card-node"));
+      positionOrbitNodes();
+    }
+
+    function positionOrbitNodes() {
+      if (!orbitNodes.length) return;
+      const heroEl = document.getElementById("orbitalHeroZone");
+      const w = heroEl ? heroEl.clientWidth : window.innerWidth;
+      const rx = Math.min(Math.max(w * 0.45, 440), 660);
+      const ry = Math.min(Math.max((heroEl ? heroEl.clientHeight * 0.41 : 230), 205), 255);
+      const total = orbitNodes.length;
+
+      orbitNodes.forEach((node, idx) => {
+        const baseDeg = (360 / total) * idx + orbitAngleDeg;
+        const rad = (baseDeg * Math.PI) / 180;
+        const x = Math.cos(rad) * rx;
+        const y = Math.sin(rad) * ry;
+        const verticalClearance = Math.abs(Math.sin(rad));
+        const depthScale = 0.9 + verticalClearance * 0.14;
+        const isBehindCenterCopy = Math.abs(x) < Math.min(w * 0.25, 310) && Math.abs(y) < 165;
+
+        node.classList.toggle("is-center-occluded", isBehindCenterCopy);
+        node.style.opacity = isBehindCenterCopy ? "0.22" : (0.65 + verticalClearance * 0.35).toFixed(2);
+        node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${depthScale.toFixed(3)})`;
+      });
+    }
+
+    function animateOrbitLoop() {
+      if (!isDraggingOrbit) {
+        if (!orbitPaused) {
+          orbitAngleDeg = (orbitAngleDeg + orbitVelocity) % 360;
+        }
+        if (Math.abs(orbitVelocity) > 0.045) {
+          orbitVelocity *= 0.965;
+          if (Math.abs(orbitVelocity) <= 0.05) {
+            orbitVelocity = 0.045;
+          }
+        }
+        positionOrbitNodes();
+      }
+      requestAnimationFrame(animateOrbitLoop);
+    }
+
+    function triggerOrbitSpin() {
+      orbitVelocity = 7.5;
+    }
+
+    const orbitalHeroZone = document.getElementById("orbitalHeroZone");
+    if (orbitalHeroZone) {
+      orbitalHeroZone.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("input, button, form")) return;
+        isDraggingOrbit = true;
+        dragLastX = e.clientX;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!isDraggingOrbit) return;
+        const dx = e.clientX - dragLastX;
+        dragLastX = e.clientX;
+        orbitAngleDeg = (orbitAngleDeg + dx * 0.25) % 360;
+        orbitVelocity = Math.max(Math.min(dx * 0.18, 6), -6) || 0.045;
+        positionOrbitNodes();
+      });
+      window.addEventListener("pointerup", () => {
+        isDraggingOrbit = false;
+      });
+      window.addEventListener("resize", positionOrbitNodes);
+    }
+
+    const toggleOrbitMotionBtn = document.getElementById("toggleOrbitMotionBtn");
+    if (toggleOrbitMotionBtn) {
+      toggleOrbitMotionBtn.addEventListener("click", () => {
+        orbitPaused = !orbitPaused;
+        document.getElementById("orbitMotionIcon").className = orbitPaused
+          ? "fa-solid fa-play text-[10px]"
+          : "fa-solid fa-pause text-[10px]";
+        document.getElementById("orbitMotionLabel").textContent = orbitPaused
+          ? "Resume Motion"
+          : "Pause Motion";
+        document.querySelectorAll(".floating-poster").forEach((el) => {
+          el.style.animationPlayState = orbitPaused ? "paused" : "running";
+        });
+      });
+    }
+
+    const SAMPLE_SEARCH_PROMPTS = [
+      "Operating Systems",
+      "Dynamic Programming & Graphs",
+      "Thermodynamics Carnot Cycle",
+      "Eigenvalues & Linear Algebra",
+      "Database Normalization & ACID"
+    ];
+    let samplePromptIdx = 0;
+    setInterval(() => {
+      const input = document.getElementById("topicInput");
+      if (!input || document.activeElement === input) return;
+      samplePromptIdx = (samplePromptIdx + 1) % SAMPLE_SEARCH_PROMPTS.length;
+      input.placeholder = SAMPLE_SEARCH_PROMPTS[samplePromptIdx];
+    }, 3200);
+
+    function renderQuickChips() {
+      const chips = ["Operating Systems", "Data Structures & Algorithms", "Thermodynamics", "Linear Algebra"];
+      const container = document.getElementById("quickChipsContainer");
+      container.innerHTML = chips
+        .map(
+          (topic) => `
+          <button type="button" data-chip="${topic}" class="px-3 py-1 rounded-full bg-white/[0.07] hover:bg-amber-400/20 hover:text-amber-200 border border-white/10 text-xs font-medium text-stone-300 transition cursor-pointer">
+            ${topic}
+          </button>`
+        )
+        .join("");
+    }
+
+    function updateProgressUI() {
+      const total = currentGuide.subtopics.length;
+      const completed = currentGuide.subtopics.filter((s) => checkedSubtopicIds.has(s.id)).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+      const allComplete = total > 0 && completed === total;
+
+      document.getElementById("progressText").textContent = `${pct}% (${completed}/${total})`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const boxCard = document.getElementById("subtopicsBoxCard");
+      const popupEl = document.getElementById("subtopicsCompletionPopup");
+      const popupTitleEl = document.getElementById("celebrationTopicTitle");
+
+      if (boxCard) {
+        boxCard.classList.toggle("subtopics-box-complete", allComplete);
+      }
+
+      if (allComplete) {
+        if (popupTitleEl) {
+          popupTitleEl.textContent = `${currentGuide.title} Complete!`;
+        }
+        if ((!wasAllSubtopicsComplete || celebrationDismissedForTopic !== currentGuide.title) && popupEl) {
+          celebrationDismissedForTopic = "";
+          popupEl.classList.remove("hidden");
+        }
+      } else if (popupEl) {
+        popupEl.classList.add("hidden");
+      }
+
+      wasAllSubtopicsComplete = allComplete;
+    }
+
+    function syncSubtopicsCompletionVisuals() {
+      const visibleSubtopics = showImportantOnly
+        ? currentGuide.subtopics.filter((s) => s.important)
+        : currentGuide.subtopics;
+
+      const subtopicsList = document.getElementById("subtopicsList");
+      if (!subtopicsList) return;
+
+      visibleSubtopics.forEach((sub) => {
+        const isChecked = checkedSubtopicIds.has(sub.id);
+        const checkbox = subtopicsList.querySelector(`input[data-sub-id="${sub.id}"]`);
+        const card = checkbox ? checkbox.closest("li") : null;
+        const labelText = card ? card.querySelector("span.font-bold") : null;
+
+        if (checkbox) checkbox.checked = isChecked;
+        if (card) {
+          card.classList.toggle("bg-teal-50/40", isChecked);
+          card.classList.toggle("border-teal-200", isChecked);
+          card.classList.toggle("bg-stone-50", !isChecked);
+          card.classList.toggle("border-stone-200", !isChecked);
+        }
+        if (labelText) {
+          labelText.classList.toggle("line-through", isChecked);
+          labelText.classList.toggle("text-stone-400", isChecked);
+          labelText.classList.toggle("text-stone-900", !isChecked);
+        }
+      });
+
+      updateProgressUI();
+    }
+
+    document.getElementById("nextQuoteBtn").addEventListener("click", () => {
+      activeQuoteIndex = (activeQuoteIndex + 1) % STUDY_MOTIVATION_QUOTES.length;
+      const chosen = STUDY_MOTIVATION_QUOTES[activeQuoteIndex];
+      currentGuide.quote = chosen.quote;
+      currentGuide.quoteSub = chosen.sub;
+      applyQuoteDisplay(true);
+    });
+
+    document.getElementById("topicSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      activeTopicText = document.getElementById("topicInput").value.trim() || "Operating Systems";
+      activeCourseText = document.getElementById("courseInput").value.trim();
+      currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+      renderGuide();
+      saveAppState();
+      triggerOrbitSpin();
+      setTimeout(() => {
+        document.getElementById("studyGuideSection").scrollIntoView({ behavior: "smooth" });
+      }, 650);
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-chip]");
+      if (!btn) return;
+      activeTopicText = btn.dataset.chip;
+      document.getElementById("topicInput").value = activeTopicText;
+      activeCourseText = document.getElementById("courseInput").value.trim();
+      currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+      renderGuide();
+      saveAppState();
+      triggerOrbitSpin();
+      setTimeout(() => {
+        document.getElementById("studyGuideSection").scrollIntoView({ behavior: "smooth" });
+      }, 650);
+    });
+
+    function applyQuoteDisplay(animate = false) {
+      const quoteEl = document.getElementById("subtopicQuoteText");
+      const subEl = document.getElementById("subtopicQuoteSub");
+      const fallback = STUDY_MOTIVATION_QUOTES[activeQuoteIndex] || STUDY_MOTIVATION_QUOTES[0];
+      if (quoteEl) {
+        quoteEl.textContent = currentGuide.quote || fallback.quote;
+        if (animate) {
+          quoteEl.classList.remove("quote-animate");
+          void quoteEl.offsetWidth;
+          quoteEl.classList.add("quote-animate");
+        }
+      }
+      if (subEl) {
+        subEl.textContent = currentGuide.quoteSub || fallback.sub;
+      }
+    }
+
+    function renderGuide() {
+      const courseBadge = document.getElementById("guideCourseBadge");
+      const titleEl = document.getElementById("guideTitle");
+      const underlineEl = document.getElementById("guideTitleUnderline");
+      const overviewEl = document.getElementById("guideOverview");
+
+      if (courseBadge) courseBadge.textContent = currentGuide.course;
+      if (titleEl) {
+        titleEl.textContent = currentGuide.title;
+        titleEl.classList.remove("topic-title-animate");
+        void titleEl.offsetWidth;
+        titleEl.classList.add("topic-title-animate");
+      }
+      if (underlineEl) {
+        underlineEl.classList.remove("active");
+        void underlineEl.offsetWidth;
+        underlineEl.classList.add("active");
+      }
+      if (overviewEl) overviewEl.textContent = currentGuide.overview;
+
+      const filterAllBtn = document.getElementById("filterAllBtn");
+      const filterImpBtn = document.getElementById("filterImpBtn");
+      if (filterAllBtn && filterImpBtn) {
+        if (showImportantOnly) {
+          filterImpBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-sm cursor-pointer";
+          filterAllBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer";
+        } else {
+          filterAllBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold bg-white text-stone-900 shadow-sm cursor-pointer";
+          filterImpBtn.className = "px-3 py-1 rounded-lg text-xs font-semibold text-stone-600 hover:text-stone-900 cursor-pointer";
+        }
+      }
+
+      const visibleSubtopics = showImportantOnly
+        ? currentGuide.subtopics.filter((s) => s.important)
+        : currentGuide.subtopics;
+
+      const subtopicsList = document.getElementById("subtopicsList");
+      if (subtopicsList) {
+        subtopicsList.innerHTML = visibleSubtopics
+          .map((sub) => {
+            const isChecked = checkedSubtopicIds.has(sub.id);
+            return `
+              <li class="subtopic-card ${sub.important ? "is-important" : ""} flex items-start gap-3 p-3.5 rounded-xl border ${
+                isChecked ? "bg-teal-50/40 border-teal-200" : "bg-stone-50 border-stone-200"
+              }">
+                <input
+                  type="checkbox"
+                  data-sub-id="${sub.id}"
+                  ${isChecked ? "checked" : ""}
+                  class="mt-1 w-4 h-4 rounded accent-teal-700 cursor-pointer shrink-0"
+                />
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sm ${isChecked ? "line-through text-stone-400" : "text-stone-900"}">
+                      ${sub.name}
+                    </span>
+                    ${
+                      sub.important
+                        ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+                            <i class="fa-solid fa-star text-amber-500 text-[10px] important-hover-star"></i>
+                            ${sub.tag || "Important"}
+                          </span>`
+                        : `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-stone-200/80 text-stone-700">${sub.tag || "Core"}</span>`
+                    }
+                  </div>
+                  <p class="text-xs text-stone-600 mt-1 leading-relaxed">${sub.description}</p>
+                </div>
+              </li>`;
+          })
+          .join("");
+      }
+
+      applyQuoteDisplay(false);
+
+      const youtubeList = document.getElementById("youtubeList");
+      if (youtubeList) {
+        youtubeList.innerHTML = currentGuide.youtube
+          .map(
+            (yt) => `
+            <a
+              href="${yt.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover-zoom-card hover-zoom-yt block p-3.5 rounded-xl bg-stone-50 border border-stone-200"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-bold text-sm text-stone-900 leading-snug">${yt.title}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700 bg-rose-100 px-2 py-0.5 rounded-md shrink-0">
+                  ${yt.badge}
+                </span>
+              </div>
+              <div class="flex items-center justify-between mt-1.5 text-xs text-stone-500">
+                <span>${yt.channel}</span>
+                <span class="font-semibold text-rose-600 inline-flex items-center gap-1">
+                  Watch <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </span>
+              </div>
+            </a>`
+          )
+          .join("");
+      }
+
+      const booksList = document.getElementById("booksList");
+      if (booksList) {
+        booksList.innerHTML = currentGuide.books
+          .map(
+            (bk) => `
+            <a
+              href="${bk.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover-zoom-card hover-zoom-book block p-3.5 rounded-xl bg-stone-50 border border-stone-200"
+            >
+              <div class="font-bold text-sm text-stone-900 leading-snug">${bk.title}</div>
+              <div class="text-xs font-medium text-amber-800 mt-0.5">${bk.author}</div>
+              <div class="flex items-center justify-between mt-1.5 text-xs text-stone-500 gap-2">
+                <span>${bk.chapters}</span>
+                <span class="font-semibold text-amber-700 inline-flex items-center gap-1 shrink-0">
+                  Open <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </span>
+              </div>
+            </a>`
+          )
+          .join("");
+      }
+
+      updateProgressUI();
+    }
+
+    document.getElementById("filterAllBtn").addEventListener("click", () => {
+      showImportantOnly = false;
+      renderGuide();
+      saveAppState();
+    });
+
+    document.getElementById("filterImpBtn").addEventListener("click", () => {
+      showImportantOnly = true;
+      renderGuide();
+      saveAppState();
+    });
+
+    document.getElementById("subtopicsList").addEventListener("change", (e) => {
+      const id = e.target.dataset.subId;
+      if (!id) return;
+      if (e.target.checked) {
+        checkedSubtopicIds.add(id);
+      } else {
+        checkedSubtopicIds.delete(id);
+      }
+      syncSubtopicsCompletionVisuals();
+      saveAppState();
+    });
+
+    document.getElementById("dismissCelebrationBtn").addEventListener("click", () => {
+      celebrationDismissedForTopic = currentGuide.title;
+      const popupEl = document.getElementById("subtopicsCompletionPopup");
+      if (popupEl) popupEl.classList.add("hidden");
+    });
+
+    const courseInputEl = document.getElementById("courseInput");
+    const ytExamTagEl = document.getElementById("ytExamTag");
+
+    if (courseInputEl) {
+      courseInputEl.addEventListener("input", () => {
+        const val = courseInputEl.value.trim();
+        activeCourseText = val;
+        if (ytExamTagEl) {
+          ytExamTagEl.classList.toggle("hidden", !val);
+        }
+        const activeTopic = document.getElementById("topicInput").value.trim() || currentGuide.title;
+        activeTopicText = activeTopic;
+        currentGuide = buildGuideForTopic(activeTopic, val);
+        renderGuide();
+        saveAppState();
+      });
+    }
+
+    // =========================================================================
+    // 5. PAGE 2 RENDERING & INTERACTIONS (7-DAY FULL-DAY TIMETABLE)
+    // =========================================================================
+    function renderDayCheckboxes() {
+      const container = document.getElementById("dayCheckboxes");
+      container.innerHTML = DAYS_OF_WEEK.map((day) => {
+        const active = selectedDays.has(day);
+        return `
+          <label class="hover-zoom-pill flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border text-xs font-bold cursor-pointer select-none ${
+            active
+              ? "bg-amber-400 text-stone-950 border-amber-500 shadow-sm"
+              : "bg-stone-50 text-stone-600 border-stone-200 hover:bg-white hover:text-stone-900"
+          }">
+            <input type="checkbox" data-day="${day}" ${active ? "checked" : ""} class="sr-only" />
+            <span>${day}</span>
+          </label>`;
+      }).join("");
+    }
+
+    function renderSlotTimingsEditor() {
+      const container = document.getElementById("slotTimingsEditor");
+      const activeSlots = customSlotTimings.slice(0, slotsPerDay);
+      container.innerHTML = activeSlots
+        .map(
+          (slot, idx) => `
+          <div class="hover-zoom-card flex items-center gap-2 bg-stone-50 hover:bg-white border border-stone-200 hover:border-teal-400 rounded-xl px-3 py-2">
+            <span class="text-[11px] font-bold text-teal-800 w-24 shrink-0">${slot.label}</span>
+            <input
+              type="text"
+              data-slot-idx="${idx}"
+              value="${slot.time}"
+              class="w-full bg-white border border-stone-200 rounded-lg px-2 py-1 text-xs font-medium text-stone-800 focus:outline-none focus:border-teal-600"
+            />
+          </div>`
+        )
+        .join("");
+    }
+
+    function renderSubjectQueue() {
+      const container = document.getElementById("subjectQueueList");
+      if (!customSubjects.length) {
+        container.innerHTML = `<div class="text-xs text-stone-400 italic p-3 rounded-xl bg-stone-50 border border-dashed border-stone-200">No subjects added yet. Add a subject and its topics above.</div>`;
+        return;
+      }
+      container.innerHTML = customSubjects
+        .map(
+          (sub) => `
+          <div class="hover-zoom-card flex items-start justify-between gap-2 p-3 rounded-xl bg-stone-50 hover:bg-white border border-stone-200 hover:border-teal-300">
+            <div>
+              <div class="font-bold text-xs text-stone-900">${sub.name}</div>
+              <div class="flex flex-wrap gap-1 mt-1">
+                ${sub.topics
+                  .map(
+                    (t) =>
+                      `<span class="text-[11px] bg-white border border-stone-200 text-stone-700 px-2 py-0.5 rounded-md">${t}</span>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <button
+              type="button"
+              data-remove-sub="${sub.id}"
+              title="Remove subject"
+              class="text-stone-400 hover:text-rose-600 text-xs px-1.5 py-0.5 cursor-pointer"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>`
+        )
+        .join("");
+    }
+
+    function createTabularTimetable(preserveCompleted = false) {
+      if (!preserveCompleted) {
+        completedCells = new Set();
+      }
+      const chosenDays = DAYS_OF_WEEK.filter((d) => selectedDays.has(d));
+      const activeSlots = customSlotTimings.slice(0, slotsPerDay);
+
+      const pairs = [];
+      if (customSubjects.length > 0) {
+        const maxTopics = Math.max(...customSubjects.map((s) => s.topics.length));
+        for (let t = 0; t < maxTopics; t++) {
+          for (let s = 0; s < customSubjects.length; s++) {
+            const subj = customSubjects[s];
+            if (subj.topics[t]) {
+              pairs.push({ subject: subj.name, topic: subj.topics[t] });
+            }
+          }
+        }
+      }
+
+      let pointer = 0;
+      timetableGrid = chosenDays.map((day) => {
+        const rowSlots = activeSlots.map((slot) => {
+          if (pairs.length === 0) {
+            return { slotLabel: slot.label, time: slot.time, subject: "Self Study / Revision", topic: "Open Slot" };
+          }
+          if (repeatMode === "single" && pointer >= pairs.length) {
+            return { slotLabel: slot.label, time: slot.time, subject: "Free / Revision", topic: "Buffer Slot" };
+          }
+          const item = pairs[pointer % pairs.length];
+          pointer++;
+          return {
+            slotLabel: slot.label,
+            time: slot.time,
+            subject: item.subject,
+            topic: item.topic
+          };
+        });
+        return { day, slots: rowSlots };
+      });
+
+      renderTimetableTable();
+      saveAppState();
+    }
+
+    function renderTimetableTable() {
+      const thead = document.getElementById("timetableHead");
+      const tbody = document.getElementById("timetableBody");
+      const activeSlots = customSlotTimings.slice(0, slotsPerDay);
+
+      if (!timetableGrid.length) {
+        thead.innerHTML = "";
+        tbody.innerHTML = `<tr><td class="p-6 text-center text-stone-500 text-sm">Select at least one day of the week to build your timetable.</td></tr>`;
+        document.getElementById("timetableCompletionBadge").textContent = "0 / 0 Sessions Done";
+        return;
+      }
+
+      thead.innerHTML = `
+        <tr>
+          <th class="py-3 px-4 font-bold text-stone-800 border-r border-stone-200 w-24">Day</th>
+          ${activeSlots
+            .map(
+              (s) => `
+              <th class="py-3 px-4 font-bold text-stone-800 border-r border-stone-200 last:border-r-0">
+                <div>${s.label}</div>
+                <div class="text-[11px] font-medium text-teal-700 normal-case mt-0.5">${s.time}</div>
+              </th>`
+            )
+            .join("")}
+        </tr>`;
+
+      let totalSessions = 0;
+      let doneSessions = 0;
+
+      tbody.innerHTML = timetableGrid
+        .map((row) => {
+          return `
+            <tr class="hover:bg-amber-50/30 transition">
+              <td class="py-3.5 px-4 font-extrabold text-stone-900 bg-stone-50/80 border-r border-stone-200 align-top">
+                ${row.day}
+              </td>
+              ${row.slots
+                .map((cell, sIdx) => {
+                  const cellKey = `${row.day}-${sIdx}`;
+                  const isBuffer = cell.topic === "Buffer Slot" || cell.topic === "Open Slot";
+                  if (!isBuffer) {
+                    totalSessions++;
+                    if (completedCells.has(cellKey)) doneSessions++;
+                  }
+                  const checked = completedCells.has(cellKey);
+                  return `
+                    <td class="p-3 border-r border-stone-200 last:border-r-0 align-top">
+                      <label class="timetable-slot-card flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer ${
+                        isBuffer
+                          ? "bg-stone-50/60 border-dashed border-stone-200 text-stone-400"
+                          : checked
+                          ? "bg-emerald-50/70 border-emerald-200"
+                          : "bg-white border-stone-200"
+                      }">
+                        <input
+                          type="checkbox"
+                          data-cell-key="${cellKey}"
+                          ${checked ? "checked" : ""}
+                          class="mt-0.5 w-4 h-4 rounded accent-amber-600 cursor-pointer"
+                        />
+                        <div class="min-w-0">
+                          <div class="text-xs font-bold ${checked ? "line-through text-stone-400" : isBuffer ? "text-stone-500" : "text-amber-900"}">
+                            ${cell.subject}
+                          </div>
+                          <div class="text-xs mt-0.5 ${checked ? "line-through text-stone-400" : "text-stone-700"}">
+                            ${cell.topic}
+                          </div>
+                        </div>
+                      </label>
+                    </td>`;
+                })
+                .join("")}
+            </tr>`;
+        })
+        .join("");
+
+      document.getElementById("timetableCompletionBadge").textContent = `${doneSessions} / ${totalSessions} Sessions Done`;
+      document.getElementById("timetableSummaryText").textContent =
+        `Showing ${timetableGrid.length} selected day(s) × ${activeSlots.length} daily slots (${customSubjects.length} subject(s)).`;
+
+      renderWeeklyAnalyticsAndNextUp(totalSessions, doneSessions);
+    }
+
+    function renderWeeklyAnalyticsAndNextUp(totalSessions, doneSessions) {
+      const hoursEl = document.getElementById("weeklyHoursEstimate");
+      const pctEl = document.getElementById("weeklyCompletionPct");
+      const barsContainer = document.getElementById("subjectWorkloadBars");
+
+      const estHours = (totalSessions * 1.5).toFixed(1).replace(/\.0$/, "");
+      const pct = totalSessions > 0 ? Math.round((doneSessions / totalSessions) * 100) : 0;
+
+      if (hoursEl) hoursEl.textContent = `${estHours}h Scheduled`;
+      if (pctEl) pctEl.textContent = `${pct}% Done`;
+
+      // Compute subject-wise counts and next unchecked session
+      const statsMap = new Map();
+      let nextUnchecked = null;
+
+      timetableGrid.forEach((row) => {
+        row.slots.forEach((cell, sIdx) => {
+          const cellKey = `${row.day}-${sIdx}`;
+          const isBuffer = cell.topic === "Buffer Slot" || cell.topic === "Open Slot";
+          const isDone = completedCells.has(cellKey);
+
+          if (!isBuffer) {
+            if (!statsMap.has(cell.subject)) {
+              statsMap.set(cell.subject, { total: 0, done: 0 });
+            }
+            const entry = statsMap.get(cell.subject);
+            entry.total++;
+            if (isDone) entry.done++;
+
+            if (!isDone && !nextUnchecked) {
+              nextUnchecked = {
+                day: row.day,
+                slotLabel: cell.slotLabel,
+                time: cell.time,
+                subject: cell.subject,
+                topic: cell.topic
+              };
+            }
+          }
+        });
+      });
+
+      if (barsContainer) {
+        if (statsMap.size === 0) {
+          barsContainer.innerHTML = `<div class="text-xs text-stone-400 italic p-3 rounded-xl bg-stone-50 border border-dashed border-stone-200">Add subjects above to see your weekly subject distribution and progress bars.</div>`;
+        } else {
+          const barColors = ["bg-teal-600", "bg-amber-500", "bg-indigo-600", "bg-rose-500", "bg-emerald-600"];
+          let colorIdx = 0;
+          barsContainer.innerHTML = Array.from(statsMap.entries())
+            .map(([subjName, info]) => {
+              const subjPct = info.total > 0 ? Math.round((info.done / info.total) * 100) : 0;
+              const barColor = barColors[colorIdx % barColors.length];
+              colorIdx++;
+              return `
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-stone-800">${subjName}</span>
+                    <span class="font-semibold text-stone-500">${info.done}/${info.total} slots (${subjPct}%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden border border-stone-200/70">
+                    <div class="h-full ${barColor} transition-all duration-300 rounded-full" style="width: ${subjPct}%"></div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      const nextDayBadge = document.getElementById("nextSessionDayBadge");
+      const nextSubjEl = document.getElementById("nextSessionSubject");
+      const nextTopicEl = document.getElementById("nextSessionTopic");
+      const nextTimeEl = document.getElementById("nextSessionTime");
+
+      if (nextUnchecked) {
+        if (nextDayBadge) nextDayBadge.textContent = `${nextUnchecked.day} • ${nextUnchecked.slotLabel}`;
+        if (nextSubjEl) nextSubjEl.textContent = nextUnchecked.subject;
+        if (nextTopicEl) nextTopicEl.textContent = nextUnchecked.topic;
+        if (nextTimeEl) nextTimeEl.innerHTML = `<i class="fa-regular fa-clock text-amber-400"></i><span>${nextUnchecked.time}</span>`;
+      } else {
+        if (nextDayBadge) nextDayBadge.textContent = "All Caught Up!";
+        if (nextSubjEl) nextSubjEl.textContent = "Weekly Goal Reached";
+        if (nextTopicEl) nextTopicEl.textContent = "Every scheduled slot is complete";
+        if (nextTimeEl) nextTimeEl.innerHTML = `<i class="fa-solid fa-trophy text-amber-400"></i><span>Great consistency this week!</span>`;
+      }
+    }
+
+    document.getElementById("markAllSessionsDoneBtn")?.addEventListener("click", () => {
+      timetableGrid.forEach((row) => {
+        row.slots.forEach((cell, sIdx) => {
+          const isBuffer = cell.topic === "Buffer Slot" || cell.topic === "Open Slot";
+          if (!isBuffer) {
+            completedCells.add(`${row.day}-${sIdx}`);
+          }
+        });
+      });
+      renderTimetableTable();
+      saveAppState();
+    });
+
+    document.getElementById("launchNextSessionPomoBtn")?.addEventListener("click", () => {
+      const nextTopic = document.getElementById("nextSessionTopic")?.textContent?.trim();
+      const nextSubj = document.getElementById("nextSessionSubject")?.textContent?.trim();
+      if (nextTopic && nextTopic !== "Every scheduled slot is complete") {
+        todayGoalText = `${nextSubj}: ${nextTopic}`;
+        todayGoalCompleted = false;
+        renderTodayGoalUI();
+        saveAppState();
+      }
+      goToSlide(2);
+      switchPomoMode("focus");
+      startPomoTimer();
+    });
+
+    document.getElementById("openNextSessionGuideBtn")?.addEventListener("click", () => {
+      const nextTopic = document.getElementById("nextSessionTopic")?.textContent?.trim();
+      const nextSubj = document.getElementById("nextSessionSubject")?.textContent?.trim();
+      const chosen = nextTopic && nextTopic !== "Every scheduled slot is complete" ? nextTopic : (nextSubj || "Operating Systems");
+      activeTopicText = chosen;
+      document.getElementById("topicInput").value = activeTopicText;
+      currentGuide = buildGuideForTopic(activeTopicText, activeCourseText);
+      renderGuide();
+      saveAppState();
+      goToSlide(0);
+    });
+
+    document.getElementById("selectAllDaysBtn").addEventListener("click", () => {
+      selectedDays = new Set(DAYS_OF_WEEK);
+      renderDayCheckboxes();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("selectWeekdaysBtn").addEventListener("click", () => {
+      selectedDays = new Set(["Mon", "Tue", "Wed", "Thu", "Fri"]);
+      renderDayCheckboxes();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("slotsPerDaySelect").addEventListener("change", (e) => {
+      slotsPerDay = Number(e.target.value);
+      renderSlotTimingsEditor();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("repeatModeSelect").addEventListener("change", (e) => {
+      repeatMode = e.target.value;
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("slotTimingsEditor").addEventListener("input", (e) => {
+      const idx = e.target.dataset.slotIdx;
+      if (idx === undefined) return;
+      customSlotTimings[Number(idx)].time = e.target.value;
+      createTabularTimetable(true);
+    });
+
+    document.getElementById("resetTimingsBtn").addEventListener("click", () => {
+      customSlotTimings = DEFAULT_SLOTS.map((s) => ({ ...s }));
+      renderSlotTimingsEditor();
+      createTabularTimetable(true);
+    });
+
+    document.getElementById("addSubjectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("subjectNameInput");
+      const topicsEl = document.getElementById("subjectTopicsInput");
+      const name = nameEl.value.trim();
+      const topics = topicsEl.value
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      if (!name || !topics.length) return;
+
+      customSubjects.push({ id: `sub-${Date.now()}`, name, topics });
+      nameEl.value = "";
+      topicsEl.value = "";
+      renderSubjectQueue();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("subjectQueueList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove-sub]");
+      if (!btn) return;
+      const id = btn.dataset.removeSub;
+      customSubjects = customSubjects.filter((s) => s.id !== id);
+      renderSubjectQueue();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("clearSubjectsBtn").addEventListener("click", () => {
+      customSubjects = [];
+      renderSubjectQueue();
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("generateTimetableBtn").addEventListener("click", () => {
+      createTabularTimetable(false);
+    });
+
+    document.getElementById("timetableBody").addEventListener("change", (e) => {
+      const key = e.target.dataset.cellKey;
+      if (!key) return;
+      if (e.target.checked) completedCells.add(key);
+      else completedCells.delete(key);
+      renderTimetableTable();
+      saveAppState();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    // =========================================================================
+    // 5B. PAGE 3 POMODORO TIMER, TODAY'S GOAL & COZY WEB AUDIO SOUNDSCAPES
+    // =========================================================================
+    const POMO_MODES = {
+      focus: { label: "Deep Focus Session", minutes: 25 },
+      short: { label: "Short Cozy Break", minutes: 5 },
+      long: { label: "Long Restorative Break", minutes: 15 }
+    };
+
+    let pomoMode = "focus";
+    let pomoSecondsLeft = POMO_MODES.focus.minutes * 60;
+    let pomoTimerInterval = null;
+    let pomoRunning = false;
+    let pomoClockTickEnabled = true;
+    let pomoTickParity = false;
+
+    function formatPomoClock(totalSecs) {
+      const mins = Math.floor(totalSecs / 60);
+      const secs = totalSecs % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function playClockTick() {
+      if (!pomoClockTickEnabled) return;
+      try {
+        const ctx = ensureAudioContext();
+        const now = ctx.currentTime;
+        pomoTickParity = !pomoTickParity;
+
+        const osc = ctx.createOscillator();
+        const clickGain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(pomoTickParity ? 1180 : 940, now);
+        osc.frequency.exponentialRampToValueAtTime(190, now + 0.022);
+
+        clickGain.gain.setValueAtTime(0.0001, now);
+        clickGain.gain.linearRampToValueAtTime(0.14, now + 0.0015);
+        clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+
+        const snapBuf = createNoiseBuffer(ctx, 0.03);
+        const snapSrc = ctx.createBufferSource();
+        snapSrc.buffer = snapBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = pomoTickParity ? 2400 : 1950;
+        bp.Q.value = 2.8;
+        const snapGain = ctx.createGain();
+        snapGain.gain.setValueAtTime(0.06, now);
+        snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.016);
+
+        osc.connect(clickGain);
+        clickGain.connect(cozyMasterGain);
+        snapSrc.connect(bp);
+        bp.connect(snapGain);
+        snapGain.connect(cozyMasterGain);
+
+        osc.start(now);
+        osc.stop(now + 0.03);
+        snapSrc.start(now, 0, 0.02);
+      } catch (e) {}
+    }
+
+    function updateClockTickToggleUI() {
+      const btn = document.getElementById("pomoTickToggleBtn");
+      const label = document.getElementById("pomoTickLabel");
+      if (!btn || !label) return;
+      label.textContent = pomoClockTickEnabled ? "Clock Tick: On" : "Clock Tick: Off";
+      btn.className = pomoClockTickEnabled
+        ? "pomo-zoom-item inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-400/50 text-amber-200 font-semibold transition cursor-pointer"
+        : "pomo-zoom-item inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-stone-400 font-semibold transition cursor-pointer";
+    }
+
+    document.getElementById("pomoTickToggleBtn")?.addEventListener("click", () => {
+      pomoClockTickEnabled = !pomoClockTickEnabled;
+      updateClockTickToggleUI();
+      if (pomoClockTickEnabled) playClockTick();
+    });
+
+    function updatePomoUI() {
+      const timeEl = document.getElementById("pomoTimeDisplay");
+      const modeLabelEl = document.getElementById("pomoModeLabel");
+      const cycleEl = document.getElementById("pomoCycleBadge");
+      const startIconEl = document.getElementById("pomoStartPauseIcon");
+      const startTextEl = document.getElementById("pomoStartPauseText");
+
+      if (timeEl) timeEl.textContent = formatPomoClock(pomoSecondsLeft);
+      if (modeLabelEl) modeLabelEl.textContent = POMO_MODES[pomoMode].label;
+      if (cycleEl) cycleEl.textContent = `Sessions Completed: ${pomoSessionsCompleted}`;
+      if (startIconEl) startIconEl.className = pomoRunning ? "fa-solid fa-pause" : "fa-solid fa-play";
+      if (startTextEl) startTextEl.textContent = pomoRunning ? "Pause" : "Start Focus";
+
+      document.querySelectorAll(".pomo-mode-btn").forEach((btn) => {
+        const isActive = btn.dataset.pomoMode === pomoMode;
+        btn.className = isActive
+          ? "pomo-mode-btn pomo-zoom-item px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-stone-950 shadow-sm transition cursor-pointer"
+          : "pomo-mode-btn pomo-zoom-item px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-300 hover:text-white transition cursor-pointer";
+      });
+    }
+
+    function playChimeBell() {
+      try {
+        const ctx = ensureAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(792, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1.15);
+      } catch (e) {}
+    }
+
+    function stopPomoTimer() {
+      pomoRunning = false;
+      clearInterval(pomoTimerInterval);
+      pomoTimerInterval = null;
+      updatePomoUI();
+    }
+
+    function startPomoTimer() {
+      if (pomoRunning) return;
+      pomoRunning = true;
+      updatePomoUI();
+      playClockTick();
+      pomoTimerInterval = setInterval(() => {
+        if (pomoSecondsLeft > 0) {
+          pomoSecondsLeft--;
+          playClockTick();
+          updatePomoUI();
+        } else {
+          stopPomoTimer();
+          playChimeBell();
+          if (pomoMode === "focus") {
+            pomoSessionsCompleted++;
+            saveAppState();
+            switchPomoMode("short");
+          } else {
+            switchPomoMode("focus");
+          }
+        }
+      }, 1000);
+    }
+
+    function switchPomoMode(mode) {
+      stopPomoTimer();
+      pomoMode = mode;
+      pomoSecondsLeft = POMO_MODES[mode].minutes * 60;
+      updatePomoUI();
+    }
+
+    document.getElementById("pomoStartPauseBtn")?.addEventListener("click", () => {
+      if (pomoRunning) stopPomoTimer();
+      else startPomoTimer();
+    });
+
+    document.getElementById("pomoResetBtn")?.addEventListener("click", () => {
+      stopPomoTimer();
+      pomoSecondsLeft = POMO_MODES[pomoMode].minutes * 60;
+      updatePomoUI();
+    });
+
+    document.querySelectorAll(".pomo-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchPomoMode(btn.dataset.pomoMode));
+    });
+
+    document.querySelectorAll("[data-custom-mins]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopPomoTimer();
+        pomoMode = "focus";
+        pomoSecondsLeft = Number(btn.dataset.customMins) * 60;
+        updatePomoUI();
+      });
+    });
+
+    // Today's Goal UI & Persistence
+    function renderTodayGoalUI() {
+      const inputEl = document.getElementById("todayGoalInput");
+      const displayEl = document.getElementById("todayGoalDisplay");
+      const badgeEl = document.getElementById("todayGoalStatusBadge");
+      if (inputEl && document.activeElement !== inputEl) {
+        inputEl.value = todayGoalText;
+      }
+      if (displayEl) {
+        if (todayGoalText.trim()) {
+          displayEl.textContent = todayGoalCompleted
+            ? `Completed: ${todayGoalText}`
+            : `Current Target: ${todayGoalText}`;
+          displayEl.className = todayGoalCompleted
+            ? "text-xs font-semibold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 rounded-xl px-3.5 py-2.5 leading-relaxed line-through"
+            : "text-xs font-semibold text-amber-200 bg-amber-400/10 border border-amber-400/30 rounded-xl px-3.5 py-2.5 leading-relaxed";
+        } else {
+          displayEl.textContent = "Set your #1 study target above to stay anchored during every Pomodoro block.";
+          displayEl.className = "text-xs text-stone-300 bg-white/[0.04] border border-white/10 rounded-xl px-3.5 py-2.5 leading-relaxed";
+        }
+      }
+      if (badgeEl) {
+        badgeEl.textContent = todayGoalCompleted ? "Completed ✓" : "In Progress";
+        badgeEl.className = todayGoalCompleted
+          ? "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+          : "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30";
+      }
+    }
+
+    document.getElementById("todayGoalInput")?.addEventListener("input", (e) => {
+      todayGoalText = e.target.value;
+      if (!todayGoalText.trim()) todayGoalCompleted = false;
+      renderTodayGoalUI();
+      saveAppState();
+    });
+
+    document.getElementById("toggleGoalDoneBtn")?.addEventListener("click", () => {
+      if (!todayGoalText.trim()) return;
+      todayGoalCompleted = !todayGoalCompleted;
+      if (todayGoalCompleted) playChimeBell();
+      renderTodayGoalUI();
+      saveAppState();
+    });
+
+    // Cozy Web Audio Ambient Soundscapes (Lo-Fi Beats, Soft Rain, Fireplace)
+    let cozyAudioCtx = null;
+    let cozyMasterGain = null;
+    const activeSounds = { lofi: null, rain: null, fire: null };
+
+    function ensureAudioContext() {
+      if (!cozyAudioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        cozyAudioCtx = new AudioCtx();
+        cozyMasterGain = cozyAudioCtx.createGain();
+        const vol = Number(document.getElementById("soundMasterVolume")?.value || 55) / 100;
+        cozyMasterGain.gain.setValueAtTime(vol, cozyAudioCtx.currentTime);
+        cozyMasterGain.connect(cozyAudioCtx.destination);
+      }
+      if (cozyAudioCtx.state === "suspended") {
+        cozyAudioCtx.resume();
+      }
+      return cozyAudioCtx;
+    }
+
+    function createNoiseBuffer(ctx, seconds = 3) {
+      const bufferSize = ctx.sampleRate * seconds;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      return buffer;
+    }
+
+    function startRainSound(ctx) {
+      const pinkSeconds = 5;
+      const pinkSize = ctx.sampleRate * pinkSeconds;
+      const pinkBuffer = ctx.createBuffer(1, pinkSize, ctx.sampleRate);
+      const out = pinkBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < pinkSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+        b6 = white * 0.115926;
+      }
+
+      const steadySrc = ctx.createBufferSource();
+      steadySrc.buffer = pinkBuffer;
+      steadySrc.loop = true;
+
+      const rainLowpass = ctx.createBiquadFilter();
+      rainLowpass.type = "lowpass";
+      rainLowpass.frequency.value = 1850;
+      rainLowpass.Q.value = 0.5;
+
+      const rainHighpass = ctx.createBiquadFilter();
+      rainHighpass.type = "highpass";
+      rainHighpass.frequency.value = 260;
+
+      const steadyGain = ctx.createGain();
+      steadyGain.gain.value = 0.42;
+
+      const swellLfo = ctx.createOscillator();
+      const swellDepth = ctx.createGain();
+      swellLfo.type = "sine";
+      swellLfo.frequency.value = 0.14;
+      swellDepth.gain.value = 0.08;
+      swellLfo.connect(swellDepth);
+      swellDepth.connect(steadyGain.gain);
+      swellLfo.start();
+
+      steadySrc.connect(rainHighpass);
+      rainHighpass.connect(rainLowpass);
+      rainLowpass.connect(steadyGain);
+      steadyGain.connect(cozyMasterGain);
+      steadySrc.start();
+
+      const patterSrc = ctx.createBufferSource();
+      patterSrc.buffer = createNoiseBuffer(ctx, 4);
+      patterSrc.loop = true;
+
+      const patterBand = ctx.createBiquadFilter();
+      patterBand.type = "bandpass";
+      patterBand.frequency.value = 3400;
+      patterBand.Q.value = 0.85;
+
+      const patterGain = ctx.createGain();
+      patterGain.gain.value = 0.065;
+
+      patterSrc.connect(patterBand);
+      patterBand.connect(patterGain);
+      patterGain.connect(cozyMasterGain);
+      patterSrc.start();
+
+      const dropBuf = createNoiseBuffer(ctx, 0.08);
+      let dropTimer = null;
+      let stopped = false;
+
+      function scheduleRaindrop() {
+        if (stopped || !activeSounds.rain) return;
+        const now = ctx.currentTime;
+        const dropSrc = ctx.createBufferSource();
+        dropSrc.buffer = dropBuf;
+
+        const dropFilter = ctx.createBiquadFilter();
+        dropFilter.type = "bandpass";
+        dropFilter.frequency.setValueAtTime(1600 + Math.random() * 2800, now);
+        dropFilter.Q.value = 4.5 + Math.random() * 4;
+
+        const dropGain = ctx.createGain();
+        const amp = 0.018 + Math.random() * 0.045;
+        dropGain.gain.setValueAtTime(0.0001, now);
+        dropGain.gain.linearRampToValueAtTime(amp, now + 0.002);
+        dropGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018 + Math.random() * 0.02);
+
+        dropSrc.connect(dropFilter);
+        dropFilter.connect(dropGain);
+        dropGain.connect(cozyMasterGain);
+        dropSrc.start(now, 0, 0.045);
+
+        dropTimer = setTimeout(scheduleRaindrop, 45 + Math.random() * 140);
+      }
+
+      scheduleRaindrop();
+
+      return {
+        stop: () => {
+          stopped = true;
+          clearTimeout(dropTimer);
+          try { swellLfo.stop(); swellLfo.disconnect(); } catch (e) {}
+          try { steadySrc.stop(); steadySrc.disconnect(); } catch (e) {}
+          try { patterSrc.stop(); patterSrc.disconnect(); } catch (e) {}
+        }
+      };
+    }
+
+    function startFireplaceSound(ctx) {
+      const rumbleSrc = ctx.createBufferSource();
+      rumbleSrc.buffer = createNoiseBuffer(ctx, 5);
+      rumbleSrc.loop = true;
+
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = "lowpass";
+      lowpass.frequency.value = 185;
+      lowpass.Q.value = 0.9;
+
+      const midWarmth = ctx.createBiquadFilter();
+      midWarmth.type = "peaking";
+      midWarmth.frequency.value = 110;
+      midWarmth.gain.value = 6;
+
+      const rumbleGain = ctx.createGain();
+      rumbleGain.gain.value = 0.48;
+
+      const flickerLfo = ctx.createOscillator();
+      const flickerDepth = ctx.createGain();
+      flickerLfo.type = "sine";
+      flickerLfo.frequency.value = 0.45;
+      flickerDepth.gain.value = 0.1;
+      flickerLfo.connect(flickerDepth);
+      flickerDepth.connect(rumbleGain.gain);
+      flickerLfo.start();
+
+      rumbleSrc.connect(lowpass);
+      lowpass.connect(midWarmth);
+      midWarmth.connect(rumbleGain);
+      rumbleGain.connect(cozyMasterGain);
+      rumbleSrc.start();
+
+      const hissSrc = ctx.createBufferSource();
+      hissSrc.buffer = createNoiseBuffer(ctx, 4);
+      hissSrc.loop = true;
+
+      const hissBand = ctx.createBiquadFilter();
+      hissBand.type = "bandpass";
+      hissBand.frequency.value = 1450;
+      hissBand.Q.value = 1.1;
+
+      const hissGain = ctx.createGain();
+      hissGain.gain.value = 0.055;
+
+      hissSrc.connect(hissBand);
+      hissBand.connect(hissGain);
+      hissGain.connect(cozyMasterGain);
+      hissSrc.start();
+
+      const noiseBurstBuf = createNoiseBuffer(ctx, 0.25);
+      let crackleTimeout = null;
+      let stopped = false;
+
+      function triggerWoodCrackle() {
+        if (stopped || !activeSounds.fire) return;
+        const burst = ctx.createBufferSource();
+        burst.buffer = noiseBurstBuf;
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(900 + Math.random() * 2400, ctx.currentTime);
+        bp.Q.value = 1.8 + Math.random() * 2.5;
+
+        const snapGain = ctx.createGain();
+        const peak = 0.12 + Math.random() * 0.24;
+        const dur = 0.014 + Math.random() * 0.032;
+        snapGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        snapGain.gain.linearRampToValueAtTime(peak, ctx.currentTime + 0.002);
+        snapGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+
+        burst.connect(bp);
+        bp.connect(snapGain);
+        snapGain.connect(cozyMasterGain);
+        burst.start(ctx.currentTime, Math.random() * 0.15, dur + 0.01);
+
+        if (Math.random() < 0.35) {
+          setTimeout(() => {
+            if (stopped || !activeSounds.fire) return;
+            const burst2 = ctx.createBufferSource();
+            burst2.buffer = noiseBurstBuf;
+            const bp2 = ctx.createBiquadFilter();
+            bp2.type = "bandpass";
+            bp2.frequency.setValueAtTime(1200 + Math.random() * 2200, ctx.currentTime);
+            const g2 = ctx.createGain();
+            g2.gain.setValueAtTime(peak * 0.7, ctx.currentTime);
+            g2.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.022);
+            burst2.connect(bp2);
+            bp2.connect(g2);
+            g2.connect(cozyMasterGain);
+            burst2.start(ctx.currentTime, 0.02, 0.03);
+          }, 35 + Math.random() * 75);
+        }
+
+        crackleTimeout = setTimeout(triggerWoodCrackle, 110 + Math.random() * 520);
+      }
+
+      triggerWoodCrackle();
+
+      return {
+        stop: () => {
+          stopped = true;
+          clearTimeout(crackleTimeout);
+          try { flickerLfo.stop(); flickerLfo.disconnect(); } catch (e) {}
+          try { rumbleSrc.stop(); rumbleSrc.disconnect(); } catch (e) {}
+          try { hissSrc.stop(); hissSrc.disconnect(); } catch (e) {}
+        }
+      };
+    }
+
+    function startLofiSound(ctx) {
+      const vinylSrc = ctx.createBufferSource();
+      vinylSrc.buffer = createNoiseBuffer(ctx, 4);
+      vinylSrc.loop = true;
+
+      const vinylFilter = ctx.createBiquadFilter();
+      vinylFilter.type = "bandpass";
+      vinylFilter.frequency.value = 2400;
+      vinylFilter.Q.value = 1.4;
+
+      const vinylGain = ctx.createGain();
+      vinylGain.gain.value = 0.024;
+
+      vinylSrc.connect(vinylFilter);
+      vinylFilter.connect(vinylGain);
+      vinylGain.connect(cozyMasterGain);
+      vinylSrc.start();
+
+      const chords = [
+        [174.61, 220.0, 261.63, 329.63],
+        [164.81, 196.0, 246.94, 293.66],
+        [146.83, 174.61, 220.0, 261.63],
+        [130.81, 164.81, 196.0, 246.94]
+      ];
+      const bassNotes = [87.31, 82.41, 73.42, 65.41];
+      const eighthNoteMs = 395;
+      const noiseBuf = createNoiseBuffer(ctx, 0.2);
+      let step = 0;
+
+      function playLofiStep() {
+        if (!activeSounds.lofi) return;
+        const now = ctx.currentTime;
+        const barIdx = Math.floor(step / 8) % chords.length;
+        const stepInBar = step % 8;
+
+        if (stepInBar === 0) {
+          const chord = chords[barIdx];
+          chord.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const subOsc = ctx.createOscillator();
+            const lpf = ctx.createBiquadFilter();
+            const env = ctx.createGain();
+
+            osc.type = "triangle";
+            subOsc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.025);
+            subOsc.frequency.setValueAtTime(freq * 2, now + i * 0.025);
+
+            lpf.type = "lowpass";
+            lpf.frequency.setValueAtTime(880, now);
+            lpf.frequency.exponentialRampToValueAtTime(420, now + 2.8);
+
+            const subGain = ctx.createGain();
+            subGain.gain.value = 0.14;
+
+            env.gain.setValueAtTime(0.0001, now + i * 0.025);
+            env.gain.linearRampToValueAtTime(0.055, now + i * 0.025 + 0.06);
+            env.gain.exponentialRampToValueAtTime(0.0008, now + 3.05);
+
+            osc.connect(lpf);
+            subOsc.connect(subGain);
+            subGain.connect(lpf);
+            lpf.connect(env);
+            env.connect(cozyMasterGain);
+
+            osc.start(now + i * 0.025);
+            subOsc.start(now + i * 0.025);
+            osc.stop(now + 3.15);
+            subOsc.stop(now + 3.15);
+          });
+
+          const bassOsc = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bassOsc.type = "sine";
+          bassOsc.frequency.setValueAtTime(bassNotes[barIdx], now);
+          bassGain.gain.setValueAtTime(0.0001, now);
+          bassGain.gain.linearRampToValueAtTime(0.14, now + 0.05);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 2.6);
+          bassOsc.connect(bassGain);
+          bassGain.connect(cozyMasterGain);
+          bassOsc.start(now);
+          bassOsc.stop(now + 2.7);
+        }
+
+        if (stepInBar === 0 || stepInBar === 5) {
+          const kickOsc = ctx.createOscillator();
+          const kickGain = ctx.createGain();
+          kickOsc.type = "sine";
+          kickOsc.frequency.setValueAtTime(115, now);
+          kickOsc.frequency.exponentialRampToValueAtTime(44, now + 0.14);
+          kickGain.gain.setValueAtTime(0.22, now);
+          kickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          kickOsc.connect(kickGain);
+          kickGain.connect(cozyMasterGain);
+          kickOsc.start(now);
+          kickOsc.stop(now + 0.24);
+        }
+
+        if (stepInBar === 2 || stepInBar === 6) {
+          const snareSrc = ctx.createBufferSource();
+          snareSrc.buffer = noiseBuf;
+          const snareFilter = ctx.createBiquadFilter();
+          snareFilter.type = "bandpass";
+          snareFilter.frequency.value = 1100;
+          const snareGain = ctx.createGain();
+          snareGain.gain.setValueAtTime(0.075, now);
+          snareGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          snareSrc.connect(snareFilter);
+          snareFilter.connect(snareGain);
+          snareGain.connect(cozyMasterGain);
+          snareSrc.start(now, 0, 0.12);
+        }
+
+        const hatSrc = ctx.createBufferSource();
+        hatSrc.buffer = noiseBuf;
+        const hatFilter = ctx.createBiquadFilter();
+        hatFilter.type = "highpass";
+        hatFilter.frequency.value = 5200;
+        const hatGain = ctx.createGain();
+        const hatLevel = stepInBar % 2 === 0 ? 0.022 : 0.013;
+        hatGain.gain.setValueAtTime(hatLevel, now);
+        hatGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.045);
+        hatSrc.connect(hatFilter);
+        hatFilter.connect(hatGain);
+        hatGain.connect(cozyMasterGain);
+        hatSrc.start(now, 0, 0.05);
+
+        step++;
+      }
+
+      playLofiStep();
+      const lofiInterval = setInterval(playLofiStep, eighthNoteMs);
+
+      return {
+        stop: () => {
+          clearInterval(lofiInterval);
+          try { vinylSrc.stop(); vinylSrc.disconnect(); } catch (e) {}
+        }
+      };
+    }
+
+    function updateSoundButtonsUI() {
+      let count = 0;
+      document.querySelectorAll(".sound-toggle-btn").forEach((btn) => {
+        const key = btn.dataset.soundToggle;
+        const isOn = Boolean(activeSounds[key]);
+        if (isOn) count++;
+        const statePill = btn.querySelector(".sound-state-pill");
+        if (statePill) statePill.textContent = isOn ? "Playing" : "Off";
+
+        btn.className = isOn
+          ? "sound-toggle-btn pomo-zoom-item flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl bg-amber-400/20 border border-amber-400 text-white shadow-md shadow-amber-500/15 transition cursor-pointer"
+          : "sound-toggle-btn pomo-zoom-item flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-stone-300 transition cursor-pointer";
+      });
+      const countBadge = document.getElementById("activeSoundCountBadge");
+      if (countBadge) countBadge.textContent = `${count} Active`;
+    }
+
+    document.querySelectorAll(".sound-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.soundToggle;
+        const ctx = ensureAudioContext();
+        if (activeSounds[key]) {
+          activeSounds[key].stop();
+          activeSounds[key] = null;
+        } else {
+          if (key === "lofi") activeSounds[key] = startLofiSound(ctx);
+          if (key === "rain") activeSounds[key] = startRainSound(ctx);
+          if (key === "fire") activeSounds[key] = startFireplaceSound(ctx);
+        }
+        updateSoundButtonsUI();
+      });
+    });
+
+    document.getElementById("soundMasterVolume")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      const label = document.getElementById("soundVolumeLabel");
+      if (label) label.textContent = `${val}%`;
+      if (cozyAudioCtx && cozyMasterGain) {
+        cozyMasterGain.gain.setValueAtTime(val / 100, cozyAudioCtx.currentTime);
+      }
+    });
+
+    // =========================================================================
+    // 6. SCROLL-TRIGGERED HEADING & CARD FADE-UP TRANSITIONS
+    // =========================================================================
+    let scrollFadeObserver = null;
+
+    function refreshScrollFadeTargets() {
+      const targets = document.querySelectorAll(
+        ".slide-page h2, .slide-page h3, .slide-page h4, .slide-page .hover-zoom-card, .slide-page .timetable-sheet, .slide-page .pomodoro-glass-card"
+      );
+
+      targets.forEach((el) => {
+        if (el.closest("#classBookSearchPopover") || el.closest("#subtopicsCompletionPopup")) return;
+        if (!el.classList.contains("scroll-fade-up")) {
+          el.classList.add("scroll-fade-up");
+        }
+        if (scrollFadeObserver) {
+          scrollFadeObserver.observe(el);
+        }
+      });
+    }
+
+    function initScrollHeadingFadeUp() {
+      if (!("IntersectionObserver" in window)) return;
+
+      scrollFadeObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else if (entry.boundingClientRect.top > window.innerHeight * 0.92) {
+              entry.target.classList.remove("is-visible");
+            }
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: "0px 0px -36px 0px"
+        }
+      );
+
+      refreshScrollFadeTargets();
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE ON LOAD
+    // =========================================================================
+    const hadSavedState = loadAppState();
+    document.getElementById("topicInput").value = activeTopicText;
+    document.getElementById("courseInput").value = activeCourseText;
+    if (activeCourseText && ytExamTagEl) {
+      ytExamTagEl.classList.remove("hidden");
+    }
+    document.getElementById("slotsPerDaySelect").value = String(slotsPerDay);
+    document.getElementById("repeatModeSelect").value = repeatMode;
+
+    initOrbitalPosters();
+    requestAnimationFrame(animateOrbitLoop);
+    renderQuickChips();
+    renderGuide();
+    renderDayCheckboxes();
+    renderSlotTimingsEditor();
+    renderSubjectQueue();
+
+    if (hadSavedState && timetableGrid.length > 0) {
+      renderTimetableTable();
+    } else {
+      createTabularTimetable(false);
+    }
+
+    updatePomoUI();
+    updateClockTickToggleUI();
+    renderTodayGoalUI();
+    updateSoundButtonsUI();
+
+    initScrollHeadingFadeUp();
+    goToSlide(currentSlide, false);
+  </script>
+</body>
+</html>
